@@ -5,7 +5,7 @@ Arduino is an open-source hardware and software company, project and user commun
 A micro controller is chip that contains three things:
 * one or more [processing cores](https://en.wikipedia.org/wiki/Central_processing_unit),
 * [random access memory](https://en.wikipedia.org/wiki/Random-access_memory) (RAM), and
-* input and output [lines](General-purpose input/output) that are programmable by the user.
+* input and output [lines](https://en.wikipedia.org/wiki/General-purpose_input/output) that are programmable by the user.
 
 The input and output lines quite thin and are not friendly for beginner users to access with their fingers. When the chip is put on a board with features such as [headers](https://en.wikipedia.org/wiki/Pin_header) to make the lines easier to access and [memory](https://en.wikipedia.org/wiki/Non-volatile_random-access_memory) to store your when power is off, the combination is called a kit. We will be using the kit offered by library for this workshop.
 

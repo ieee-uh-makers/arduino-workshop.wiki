@@ -5,9 +5,9 @@ Arduino is an open-source hardware and software company, project and user commun
 A micro controller is chip that contains three things:
 * one or more [processing cores](https://en.wikipedia.org/wiki/Central_processing_unit),
 * [random access memory](https://en.wikipedia.org/wiki/Random-access_memory) (RAM), and
-* input and output [lines](https://en.wikipedia.org/wiki/General-purpose_input/output) that are programmable by the user.
+* input and output [pins](https://en.wikipedia.org/wiki/General-purpose_input/output) that are programmable by the user.
 
-The input and output lines quite thin and are not friendly for beginner users to access with their fingers. When the chip is put on a board with features such as [headers](https://en.wikipedia.org/wiki/Pin_header) to make the lines easier to access and [memory](https://en.wikipedia.org/wiki/Non-volatile_random-access_memory) to store your when power is off, the combination is called a kit. We will be using the kit offered by library for this workshop.
+The input and output pins quite packed and are not friendly for beginner users to access with their fingers. When the chip is put on a board with features such as [headers](https://en.wikipedia.org/wiki/Pin_header) to make the pins easier to access and [memory](https://en.wikipedia.org/wiki/Non-volatile_random-access_memory) to store your code when power is off, the combination is called a kit. We will be using the kit offered by library for this workshop.
 
 ## Setting Up Your Development Environment
 
@@ -15,7 +15,9 @@ _Setting up Your Development Environment_ involves several steps. The steps belo
 
 ### Step 1
 
-Download the Arduino IDE from the arduino website [here](https://www.arduino.cc/en/main/software).
+Download the Arduino IDE from the arduino website [here](https://www.arduino.cc/en/main/software). Choose the _Windows Installer, for Windows 7 and Up_ option shown below:
+
+
 
 An IDE is short for an integrated developers environment. The environment comes with
 * a special text editor to write C++ code

@@ -19,7 +19,9 @@ Download the Arduino IDE from the arduino website [here](https://www.arduino.cc/
 
 ![Windows Installer Option](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-windows-installer-link.PNG)
 
-An IDE is short for an integrated developers environment. The environment comes with
+If prompted to donate, hit _Just Download_. You should get a .exe file. Run the file.
+
+An IDE is short for an integrated development environment. The environment comes with
 * a special text editor to write C++ code
 * a compiler to translate your code into machine code that your micro controller can understand, and
 * a tool to upload the machine code to your kit's memory

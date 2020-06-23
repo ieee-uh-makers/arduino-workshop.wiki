@@ -42,25 +42,32 @@ When prompted for the Installation Folder, as shown below:
 
 hit _Install_.
 
-When prompted to install device software from Adafruits, as shown below:
+When prompted to install device software from Adafruit, as shown below:
 
-![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-adafruit-ports-device-software.PNG)
+![Device Software From Adafruit](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-adafruit-ports-device-software.PNG)
 
 hit _Install_.
 
 When prompted to install device software from Arduino, as shown below:
 
-![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-usb-driver-device-software.PNG)
+![Device Software From Arduino](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-usb-driver-device-software.PNG)
 
 hit _Install_.
 
 When the installer says the setup is complete, as shown below:
 
-![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-setup-complete.PNG)
+![Installation Complete](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-setup-complete.PNG)
 
 hit _Close_.
 
-You should see a shortcut to the Arduino IDE in your Windows start menu. You should also see the installed files in the `C:\Program Files (x86)\Arduino` path.
+You should see a shortcut to the Arduino IDE in your Windows _Start Menu_. You should also see the installed files in the `C:\Program Files (x86)\Arduino` path.
 
+### Step 3
 
+Run the the Arduino IDE. A shortcut should be in your Windows _Start Menu_.
 
+If prompted that 'Windows Defender Firewall has blocked some features of this app', select the options as shown below:
+
+![Windows Defender Firewall Prompt](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-windows-firewall.PNG)
+
+and hit _Allow Access_.

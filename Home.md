@@ -70,4 +70,9 @@ If prompted that 'Windows Defender Firewall has blocked some features of this ap
 
 ![Windows Defender Firewall Prompt](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-windows-firewall.PNG)
 
-and hit _Allow Access_.
+and hit _Allow access_.
+
+You should see the Arduino IDE below:
+
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-ide.PNG)
+

@@ -17,13 +17,31 @@ _Setting up Your Development Environment_ involves several steps. The steps belo
 
 Download the Arduino IDE from the arduino website [here](https://www.arduino.cc/en/main/software). Choose the _Windows Installer, for Windows 7 and Up_ option shown below:
 
-![Windows Installer Option](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-windows-installer-link.PNG)
+![Windows Installer Option](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-windows-installer-link.PNG)
 
-If prompted to donate, hit _Just Download_. You should get a .exe file. Run the file.
+If prompted to donate, hit _Just Download_. You should get a .exe file.
 
 An IDE is short for an integrated development environment. The environment comes with
 * a special text editor to write C++ code
 * a compiler to translate your code into machine code that your micro controller can understand, and
 * a tool to upload the machine code to your kit's memory
 
-You get a special text editor to write code and a compiler - to translate the human readable code you write into machine code the micro controller can understand - and, a tool to upload the machine code to the 
+### Step 2
+
+Run the .exe file and install the Arduino IDE.
+
+When prompted for the Installation Options, as shown below:
+
+![Installation Options](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-installation-options.PNG)
+
+hit _Next_.
+
+When prompted for the Installation Folder, as shown below:
+
+![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-installation-folder.PNG)
+
+hit _Install_.
+
+
+
+

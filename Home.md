@@ -17,7 +17,7 @@ _Setting up Your Development Environment_ involves several steps. The steps belo
 
 Download the Arduino IDE from the arduino website [here](https://www.arduino.cc/en/main/software). Choose the _Windows Installer, for Windows 7 and Up_ option shown below:
 
-![WindowsInstallerOption](images/home-windows-installer-link.PNG)
+![Windows Installer Option](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-windows-installer-link.PNG)
 
 An IDE is short for an integrated developers environment. The environment comes with
 * a special text editor to write C++ code

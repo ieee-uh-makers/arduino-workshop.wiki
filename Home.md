@@ -60,6 +60,7 @@ When the installer says the setup is complete, as shown below:
 
 hit _Close_.
 
+You should see a shortcut to the Arduino IDE in your Windows start menu. You should also see the installed files in the `C:\Program Files (x86)\Arduino` path.
 
 
 

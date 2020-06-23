@@ -42,6 +42,24 @@ When prompted for the Installation Folder, as shown below:
 
 hit _Install_.
 
+When prompted to install device software from Adafruits, as shown below:
+
+![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-adafruit-ports-device-software.PNG)
+
+hit _Install_.
+
+When prompted to install device software from Arduino, as shown below:
+
+![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-usb-driver-device-software.PNG)
+
+hit _Install_.
+
+When the installer says the setup is complete, as shown below:
+
+![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-setup-complete.PNG)
+
+hit _Close_.
+
 
 
 

@@ -78,4 +78,6 @@ You should see the Arduino IDE below:
 
 ### Step 4
 
-In this workshop, we'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware such as sensors and touch inputs. We'll first use the built-in hardware to complete our lessons and then later we'll use discrete hardware components to complete the lesson again.
+In this workshop, we'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware like sensors and touch inputs. We'll first use the built-in hardware to complete our lessons and then with discrete hardware components.
+
+Install SAMD Support on the Arduino IDE. To do this, click Tools > Board Manager ... >

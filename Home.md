@@ -108,11 +108,13 @@ You should see this output:
 
 ![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test4-board.PNG)
 
-If you don't, see _Troubleshooting_ below:
+If you do, you're ready to go to Tutorial 1!
 
-#### Troubleshooting
+If not, see _Troubleshooting_ below:
 
-##### Error: Couldn't find a Board on the selected port
+### Troubleshooting
+
+#### Error: Couldn't find a Board on the selected port
 
 The upload might fail with this error: _Couldn't find a Board on the selected port_. You need to locate what port your Circuit Playground Express board is on. To do this click Start and type _Device Manager_. Click _Device Manager_ under _Best Match_.
 

@@ -30,19 +30,19 @@ An IDE is short for an integrated development environment. The environment comes
 
 Run the .exe file and install the Arduino IDE.
 
-When prompted for the Installation Options, as shown below:
+When prompted for the Installation Options as shown below:
 
 ![Installation Options](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-installation-options.PNG)
 
 hit _Next_.
 
-When prompted for the Installation Folder, as shown below:
+When prompted for the Installation Folder as shown below:
 
 ![Installation Folder](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-installation-folder.PNG)
 
 hit _Install_.
 
-When prompted to install device software from Adafruit, as shown below:
+When prompted to install device software from Adafruit as shown below:
 
 ![Device Software From Adafruit](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-adafruit-ports-device-software.PNG)
 
@@ -78,6 +78,14 @@ You should see the Arduino IDE below:
 
 ### Step 4
 
-In this workshop, we'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware like sensors and touch inputs. We'll first use the built-in hardware to complete our lessons and then with discrete hardware components.
+In this workshop, we'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware like sensors and touch inputs. We'll first use the built-in hardware to complete our lessons and then with discrete hardware components. We need to enable support for our board in the Arduino IDE.
 
-Install SAMD Support on the Arduino IDE. To do this, click Tools > Board Manager ... >
+Install SAMD Support in the Arduino IDE. To do this, click _Tools > Boards Manager ..._ as shown below:
+
+Search and install _Arduino SAMD Boards (32-bits ARM Cortex-M0+)_ as shown below:
+
+If you get prompted by Windows for permission to "allow this app from an unknown publisher to make changes on your device", specifically _dpinst-amd64.exe_, click _Yes_.
+
+Hit _Close_ in Boards Manager.
+
+### Step 5

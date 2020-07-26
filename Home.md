@@ -93,3 +93,19 @@ Enable the board by clicking _Tools > Board > Arduino SAMD (32-bits ARM Cortex-M
 ### Step 5
 
 Test your Arduino IDE can access Circuit Playground Express board. To do this, connect your computer to the Circuit Playground Express board using a USB cable. Then click _Upload_ as shown below:
+
+This should _compile_ and _upload_ the code or _sketch_ to the Circuit Playground Express board.
+
+You should see this output:
+
+If you don't, see the Troubleshooting section below:
+
+#### Troubleshooting
+
+##### Couldn't find a Board on the selected port
+
+The upload might fail with this error: _Couldn't find a Board on the selected port_. You need to locate what port your Circuit Playground Express board is on. To do this click Start and type _Device Manager_. Click _Device Manager_ under _Best Match_.
+
+In _Device Manager_, locate _Ports (COM & LPT)_. Unplug and plug your Circuit Playground Express board. The COM port that appears is the port you need to set in your Arduino IDE. In my case, my board was on COM port 6 as shown below:
+
+

@@ -102,7 +102,7 @@ If you don't, see the Troubleshooting section below:
 
 #### Troubleshooting
 
-##### Couldn't find a Board on the selected port
+##### Error: Couldn't find a Board on the selected port
 
 The upload might fail with this error: _Couldn't find a Board on the selected port_. You need to locate what port your Circuit Playground Express board is on. To do this click Start and type _Device Manager_. Click _Device Manager_ under _Best Match_.
 

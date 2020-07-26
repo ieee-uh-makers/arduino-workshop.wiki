@@ -106,6 +106,9 @@ If you don't, see _Troubleshooting_ below:
 
 The upload might fail with this error: _Couldn't find a Board on the selected port_. You need to locate what port your Circuit Playground Express board is on. To do this click Start and type _Device Manager_. Click _Device Manager_ under _Best Match_.
 
-In _Device Manager_, locate _Ports (COM & LPT)_. Unplug and plug your Circuit Playground Express board. The COM port that appears in the list of ports is the one you need to set your Arduino IDE to upload to. In my case, my board was on COM port 6 as shown below:
+In _Device Manager_, locate _Ports (COM & LPT)_. Unplug and plug your Circuit Playground Express board. The COM port that appears in the list of ports is the one you need to set your Arduino IDE to upload to.
 
+Let's pretend we determine the board was on COM port 6 as shown below:
+
+To set your Arduino IDE to upload to this port, click Tools > Port > COM6. Then try the uploading again.
 

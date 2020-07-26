@@ -82,7 +82,11 @@ In this workshop, you'll be using the Adafruit's [Circuit Playground Express](ht
 
 Install SAMD Support in the Arduino IDE. To do this, click _Tools > Boards Manager ..._ as shown below:
 
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-adafruit-install-samd-support1.png)
+
 Search and install _Arduino SAMD Boards (32-bits ARM Cortex-M0+)_ as shown below:
+
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-adafruit-install-samd-support2.png)
 
 If you get prompted by Windows for permission to "allow this app from an unknown publisher to make changes on your device", specifically _dpinst-amd64.exe_, click _Yes_.
 
@@ -90,13 +94,19 @@ Hit _Close_ in Boards Manager.
 
 Enable the board by clicking _Tools > Board > Arduino SAMD (32-bits ARM Cortex-M0+) Boards > Adafruit Circuit Playground Express_. You should see the Arduino IDE indicate the selected board you selected as shown below:
 
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-adafruit-install-samd-support3.png)
+
 ### Step 5
 
 Test your Arduino IDE can access Circuit Playground Express board. To do this, connect your computer to the Circuit Playground Express board using a USB cable. Then click _Upload_ as shown below:
 
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test-board.PNG)
+
 This should _compile_ and _upload_ the code or _sketch_ to the Circuit Playground Express board.
 
 You should see this output:
+
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test4-board.PNG)
 
 If you don't, see _Troubleshooting_ below:
 
@@ -109,6 +119,8 @@ The upload might fail with this error: _Couldn't find a Board on the selected po
 In _Device Manager_, locate _Ports (COM & LPT)_. Unplug and plug your Circuit Playground Express board. The COM port that appears in the list of ports is the one you need to set your Arduino IDE to upload to.
 
 Let's pretend we determine the board was on COM port 6 as shown below:
+
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test3-board.PNG)
 
 To set your Arduino IDE to upload to this port, click Tools > Port > COM6. Then try the uploading again.
 

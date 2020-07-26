@@ -98,7 +98,7 @@ This should _compile_ and _upload_ the code or _sketch_ to the Circuit Playgroun
 
 You should see this output:
 
-If you don't, see the Troubleshooting section below:
+If you don't, see _Troubleshooting_ below:
 
 #### Troubleshooting
 

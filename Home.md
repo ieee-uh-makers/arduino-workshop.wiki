@@ -78,7 +78,7 @@ You should see the Arduino IDE below:
 
 ### Step 4
 
-In this workshop, we'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware like sensors and touch inputs. We'll first use the built-in hardware to complete our lessons and then with discrete hardware components. We need to enable support for our board in the Arduino IDE.
+In this workshop, you'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware like sensors and touch inputs. You'll first use the built-in hardware to complete our lessons and then with discrete hardware components. We need to enable support for our board in the Arduino IDE.
 
 Install SAMD Support in the Arduino IDE. To do this, click _Tools > Boards Manager ..._ as shown below:
 
@@ -88,4 +88,8 @@ If you get prompted by Windows for permission to "allow this app from an unknown
 
 Hit _Close_ in Boards Manager.
 
+Enable the board by clicking _Tools > Board > Arduino SAMD (32-bits ARM Cortex-M0+) Boards > Adafruit Circuit Playground Express_. You should see the Arduino IDE indicate the selected board you selected as shown below:
+
 ### Step 5
+
+Test your Arduino IDE can access Circuit Playground Express board. To do this, connect your computer to the Circuit Playground Express board using a USB cable. Then click _Upload_ as shown below:

@@ -4,6 +4,7 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 
 ## Specifications
 
+* Use C++ to code the project
 * Use _Pixel 0_ of the [NeoPixels](https://www.adafruit.com/category/168) RGB LED strip integrated in the board for this toy. 
 * _Pixel 0_ should turn red for 1 second and turn off for 1 second. This pattern should repeat forever.
 * Use the clearPixels() and setPixelColor() functions of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
@@ -46,6 +47,30 @@ void loop() {
 }
 ```
 
+The code in the sketch is [C++](https://en.wikipedia.org/wiki/C%2B%2B). The Arduino IDE supports a subset of the [C++ Standard Library](https://en.wikipedia.org/wiki/C%2B%2B_Standard_Library) in your sketches.
+
 The Arduino IDE does a lot of work to make your code upload and run on your microcontroller board so you don't have to. You are only responsible for filling these two empty functions: _setup()_, and _loop()_.
 
 If you have code that needs to run just once, put it in the setup() function. If you have code that needs to run an infinite amount of times, put it in the loop function(). The Arduino IDE will make sure those functions are called as intended.
+
+## Including the Circuit Playground Library
+
+Arduino is popular to develop for because the community is rich in [libraries](https://www.learncpp.com/cpp-tutorial/a1-static-and-dynamic-libraries/) or packages of reusable code. This means you can save time implementing a feature in your project because someone has already done the work for you.
+
+Include the Circuit Playground Library as shown below:
+
+```c++
+#include <Adafruit_CircuitPlayground.h>
+
+void setup() {
+  // put your setup code here, to run once:
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+
+}
+```
+
+The _#include_ keyword is a [C++ Preprocessor Directive](https://www.tutorialspoint.com/cplusplus/cpp_preprocessor.htm) that takes the file name of the library as a parameter. In our case, the parameter is the header file _Adafruit_CircuitPlayground.h_. The _#include_ line tell the Arduino IDE to copy and paste the content of the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h) into your sketch each time you click _upload_. The location of the line matters. Typically, _#include_ lines are put at the topic of your project files.

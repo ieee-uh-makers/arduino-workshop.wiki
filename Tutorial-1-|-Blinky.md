@@ -22,9 +22,9 @@ Save your file as _t1-blinky_. To do this, click _File > Save As_.
 
 ### Creating Another New Sketch
 
-If you created a _sketch_ before, the Arduino IDE will automatically open the last _sketch_ you worked on.
+If you created a sketch before, the Arduino IDE will automatically open the last _sketch_ you worked on.
 
-To create another new _sketch_, click File > New. Then save the sketch as _t1-blinky_.
+To create another new sketch, click File > New. Then save the sketch as _t1-blinky_.
 
 ### Accessing Your Saved Sketches
 

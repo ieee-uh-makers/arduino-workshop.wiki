@@ -73,7 +73,7 @@ void loop() {
 }
 ```
 
-The _#include_ keyword is a [C++ Preprocessor Directive](https://www.tutorialspoint.com/cplusplus/cpp_preprocessor.htm) that takes the file name of the library as a parameter. In our case, the parameter is the header file _Adafruit_CircuitPlayground.h_. The _#include_ line tell the Arduino IDE to copy and paste the content of the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h) into your sketch each time you click _upload_. The location of the line matters. Typically, your _#include_ lines are put at the topic of your project files.
+The _#include_ keyword is a [C++ Preprocessor Directive](https://www.tutorialspoint.com/cplusplus/cpp_preprocessor.htm) that takes the file name of the library as a parameter. In our case, the parameter is the header file _Adafruit_CircuitPlayground.h_. The _#include_ line tell the Arduino IDE to copy and paste the content of the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h) into your sketch each time you click _upload_. The location of the line matters. Typically, your _#include_ lines are put at the topic of your project files. Behind the scenes, the Arduino IDE tries to find the matching file in your `C:\Program Files (x86)\Arduino\libraries` path.
 
 ## Filling in loop()
 
@@ -101,4 +101,26 @@ void loop() {
 }
 ```
 
-We use the `Adafruit_CircuitPlayground cp` line to create an object
+Click _Upload_. You should see _Pixel 0_, next to the _GND_ terminal board, blink every second.
+
+We use the `Adafruit_CircuitPlayground cp` line to create an object that gives us access to the Circuit Playground library. The library has many functions such as:
+
+* begin()
+* readCap()
+* redLED()
+* slideSwitch()
+* leftButton()
+* rightButton()
+* playTone()
+* lightSensor()
+* soundSensor()
+* motionX()
+* motionY()
+* motionZ()
+* temperature()
+* temperatureF()
+* colorWheel()
+* sensorColor()
+* isExpress()
+
+The complete set of functions is documented in the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).

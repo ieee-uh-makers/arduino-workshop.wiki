@@ -26,11 +26,11 @@ If you created a sketch before, the Arduino IDE will automatically open the last
 
 To create another new sketch, click File > New. Then save the sketch as _t1-blinky_.
 
-#### Accessing Your Saved Sketches
+## Accessing Your Saved Sketches
 
 If your username is _jdoe_ you can find all your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_.
 
-#### Understanding Your New Template Sketch
+## Understanding Your New Template Sketch
 
 The _new template sketch_ looks like this:
 

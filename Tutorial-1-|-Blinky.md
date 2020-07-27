@@ -107,7 +107,7 @@ You use the `Adafruit_CircuitPlayground cp` line to create an object that gives 
 
 You use the `cp.begin()` line to set default options and run setup tasks belonging to the library. When you use this library, you are responsible for calling this function first before calling any other function in the library.
 
-You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color it should be. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
+You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color it should be. Valid *R*ed, *G*reen, and *B*lue values range from 0 to 255. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
 
 You use `delay(1000)` so that the pixel stays on or off for 1 second. The microcontroller will not process the next line until the delay is complete.
 

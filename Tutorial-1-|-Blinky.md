@@ -9,7 +9,7 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 * _Pixel 0_ should turn red for 1 second and turn off for 1 second. This pattern should repeat forever.
 * Use the setPixelColor() function of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
 
-_NeoPixels_ is Adafruit's brand of LED strips. RGB stands for the [red, green and blue color model](https://en.wikipedia.org/wiki/RGB_color_model). The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or online knowledge base. This library just documents all functions in a header file.
+_NeoPixels_ is Adafruit's brand of LED strips. RGB stands for the red, green and blue [color model](https://en.wikipedia.org/wiki/RGB_color_model). The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or online knowledge base. This library just documents all functions in a header file.
 
 ## Creating a new Sketch in Arduino IDE
 

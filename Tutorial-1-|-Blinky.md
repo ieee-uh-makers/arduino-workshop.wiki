@@ -28,4 +28,4 @@ To create another new _sketch_, click File > New. Then save the sketch as _t1-bl
 
 ### Accessing Your Saved Sketches
 
-If your username is jdoe you can find all your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_.
+If your username is _jdoe_ you can find all your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_.

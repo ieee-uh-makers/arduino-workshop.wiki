@@ -5,4 +5,4 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 # Specifications
 
 * Use LED0 of the [NeoPixels](https://www.adafruit.com/category/168) RGB LED strip integrated in the board. NeoPixels is Adafruit's brand of LED strips.
-* LED0 should turn on for 1 second and turn off for 1 second. This should repeat forever.
+* LED0 should turn on for 1 second and turn off for 1 second. This pattern should repeat forever.

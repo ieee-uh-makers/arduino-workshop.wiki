@@ -123,4 +123,4 @@ We use the `Adafruit_CircuitPlayground cp` line to create an object that gives u
 * sensorColor()
 * isExpress()
 
-The complete set of functions is documented in the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
+The complete list of functions is documented in the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).

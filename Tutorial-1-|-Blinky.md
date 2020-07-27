@@ -101,4 +101,4 @@ void loop() {
 }
 ```
 
-We use `Adafruit_CircuitPlayground cp`
+We use the `Adafruit_CircuitPlayground cp` line to create an object

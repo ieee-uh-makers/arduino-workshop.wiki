@@ -9,7 +9,7 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 * _Pixel 0_ should turn red for 1 second and turn off for 1 second. This pattern should repeat forever.
 * Use the setPixelColor() function of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
 
-_NeoPixels_ is Adafruit's brand of LED strips. The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or online knowledge base. This library just documents all functions in a header file.
+_NeoPixels_ is Adafruit's brand of LED strips. RGB stands for the [red, green and blue color model](https://en.wikipedia.org/wiki/RGB_color_model). The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or online knowledge base. This library just documents all functions in a header file.
 
 ## Creating a new Sketch in Arduino IDE
 
@@ -107,7 +107,7 @@ You use the `Adafruit_CircuitPlayground cp` line to create an object that gives 
 
 You use the `cp.begin()` line to set default options and run setup tasks belonging to the library. When you use this library, you are responsible for calling this function first before calling any other function in the library.
 
-You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color it should be. Valid **R**ed, **G**reen, and **B**lue values range from 0 to 255. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
+You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color the pixel should be. Red is `r`, green is `g`, and blue is `b`. Valid RGB triplet values range from 0 to 255. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
 
 You use `delay(1000)` so that the pixel stays on or off for 1 second. The microcontroller will not process the next line until the delay is complete.
 

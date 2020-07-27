@@ -7,7 +7,7 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 * Use C++ to code the project
 * Use _Pixel 0_ of the [NeoPixels](https://www.adafruit.com/category/168) RGB LED strip integrated in the board for this toy. 
 * _Pixel 0_ should turn red for 1 second and turn off for 1 second. This pattern should repeat forever.
-* Use the clearPixels() and setPixelColor() functions of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
+* Use the setPixelColor() function of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
 
 _NeoPixels_ is Adafruit's brand of LED strips. The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or online knowledge base. This library just documents all functions in a header file.
 
@@ -88,6 +88,49 @@ void loop() {
   int r = 255; // red component
   int g = 0; // green component
   int b = 0; // blue component
+  cp.setPixelColor(pixel, r, g, b); // we specify the pixel number and RGB component values
+
+  delay(1000); // milliseconds
+
+  r = 0; // red component
+  g = 0; // green component
+  b = 0; // blue component
+  cp.setPixelColor(pixel, r, g, b); // alternatively you could use cp.clearPixels() to turn all the pixels off
+
+  delay(1000); // milliseconds
+}
+```
+
+Click _Upload_. You should see _Pixel 0_, next to the _GND_ terminal board, blink every second.
+
+You use the `Adafruit_CircuitPlayground cp` line to create an object that gives us access to functions in the Circuit Playground library. The complete list of functions is documented in the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
+
+You use the `cp.begin()` line to set default options and run setup tasks belonging to the library. When you use this library, you are responsible for calling this function first before calling any other function in the library.
+
+You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color it should be. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
+
+You use `delay(1000)` so that the pixel stays on or off for 1 second. The microcontroller will not process the next line until the delay is complete.
+
+## Optimizing Peformance
+
+If you search for the [implementation](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_CircuitPlayground.cpp) for `begin()`, you'll see the function involves a lot of lines of code for the microcontroller to process. The lines `Adafruit_CircuitPlayground cp` and `begin()` only need to be ran once so you can use `cp.setPixelColor()`.
+
+Update the your sketch as shown:
+
+```c++
+#include <Adafruit_CircuitPlayground.h>
+
+Adafruit_CircuitPlayground cp;
+
+void setup() {
+  cp.begin();
+}
+
+void loop() {  
+  int pixel = 0; // pixel 0
+  int r = 255; // red component
+  int g = 0; // green component
+  int b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
   delay(1000); // milliseconds
@@ -101,26 +144,10 @@ void loop() {
 }
 ```
 
-Click _Upload_. You should see _Pixel 0_, next to the _GND_ terminal board, blink every second.
+You move line `Adafruit_CircuitPlayground cp` line into the [global scope](https://en.wikipedia.org/wiki/Scope_(computer_science)#Global_scope) of the sketch. You want the `cp` object to persist even after setup() and loop() is ran.
 
-We use the `Adafruit_CircuitPlayground cp` line to create an object that gives us access to the Circuit Playground library. The library has many functions such as:
+You move `cp.begin()` to `setup()` so that way the library is initialized just once.
 
-* begin()
-* readCap()
-* redLED()
-* slideSwitch()
-* leftButton()
-* rightButton()
-* playTone()
-* lightSensor()
-* soundSensor()
-* motionX()
-* motionY()
-* motionZ()
-* temperature()
-* temperatureF()
-* colorWheel()
-* sensorColor()
-* isExpress()
+Some libraries can have an initialization function like `cp.begin()` that is so poorly written it has a [memory leak] each time the function is ran. As a precaution, try to initialize the library just once and reuse the object representing the library as shown in `loop()` above.
 
-The complete list of functions is documented in the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
+

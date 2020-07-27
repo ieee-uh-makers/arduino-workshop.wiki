@@ -73,4 +73,32 @@ void loop() {
 }
 ```
 
-The _#include_ keyword is a [C++ Preprocessor Directive](https://www.tutorialspoint.com/cplusplus/cpp_preprocessor.htm) that takes the file name of the library as a parameter. In our case, the parameter is the header file _Adafruit_CircuitPlayground.h_. The _#include_ line tell the Arduino IDE to copy and paste the content of the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h) into your sketch each time you click _upload_. The location of the line matters. Typically, _#include_ lines are put at the topic of your project files.
+The _#include_ keyword is a [C++ Preprocessor Directive](https://www.tutorialspoint.com/cplusplus/cpp_preprocessor.htm) that takes the file name of the library as a parameter. In our case, the parameter is the header file _Adafruit_CircuitPlayground.h_. The _#include_ line tell the Arduino IDE to copy and paste the content of the [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h) into your sketch each time you click _upload_. The location of the line matters. Typically, your _#include_ lines are put at the topic of your project files.
+
+## Filling in loop()
+
+Fill in the _loop()_ function as shown below:
+
+###
+void loop() {
+  Adafruit_CircuitPlayground cp;
+  cp.begin();
+  
+  int pixel = 0; // pixel 0
+  int r = 255; // red component
+  int g = 0; // green component
+  int b = 0; // blue component
+  cp.setPixelColor(pixel, r, g, b);
+
+  delay(1000); // milliseconds
+
+  r = 0; // red component
+  g = 0; // green component
+  b = 0; // blue component
+  cp.setPixelColor(pixel, r, g, b);
+
+  delay(1000); // milliseconds
+}
+###
+
+We use `Adafruit_CircuitPlayground cp`

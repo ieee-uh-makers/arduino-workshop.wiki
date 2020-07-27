@@ -79,7 +79,7 @@ The _#include_ keyword is a [C++ Preprocessor Directive](https://www.tutorialspo
 
 Fill in the _loop()_ function as shown below:
 
-###
+```c++
 void loop() {
   Adafruit_CircuitPlayground cp;
   cp.begin();
@@ -99,6 +99,6 @@ void loop() {
 
   delay(1000); // milliseconds
 }
-###
+```
 
 We use `Adafruit_CircuitPlayground cp`

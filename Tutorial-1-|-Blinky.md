@@ -157,6 +157,7 @@ Make sure your code looks like this:
 <details>
   <summary>t1-blinky</summary>
   <p>
+
 ```c++
 #include <Adafruit_CircuitPlayground.h>
 

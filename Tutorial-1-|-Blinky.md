@@ -17,9 +17,11 @@ Run Arduino IDE.
 
 ### Creating a New Sketch for the First Time
 
-If you haven't created a project or _sketch_ in the Arduino IDE, you'll see the _new sketch template_ shown below:
+If you haven't created a program or _sketch_ in the Arduino IDE, you'll see the _new sketch template_ shown below:
 
 Save your file as _t1-blinky_. To do this, click _File > Save As_.
+
+Programs that you write in the Arduino IDE are called _sketches_.
 
 ### Creating Another New Sketch
 
@@ -29,7 +31,7 @@ To create another new sketch, click File > New. Then save the sketch as _t1-blin
 
 ## Accessing Your Saved Sketches
 
-If your username is _jdoe_ you can find all your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_.
+If your username is _jdoe_ you can find all your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_. Notice your sketches in your project folders have the `.ino` extension.
 
 ## Understanding Your New Template Sketch
 

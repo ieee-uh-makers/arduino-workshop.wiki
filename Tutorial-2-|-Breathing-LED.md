@@ -187,3 +187,5 @@ void loop() {
 ```
 
 Notice the [Serial] object in `updateDutyCycleDelays()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
+
+

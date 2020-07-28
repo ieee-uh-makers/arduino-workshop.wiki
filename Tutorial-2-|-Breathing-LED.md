@@ -84,7 +84,7 @@ Implement the same behavior using `dutyCycle` from the specifications:
 
 Adafruit_CircuitPlayground cp;
 
-float dutyCycle = 0.5 // 50% duty cycle by default
+float dutyCycle = 0.5; // 50% duty cycle by default
 int dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
 int dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
 
@@ -108,4 +108,3 @@ void loop() {
 
   delay(dutyCycleOffDelay);
 }
-```

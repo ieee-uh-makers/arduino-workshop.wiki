@@ -113,7 +113,7 @@ You use `delay(1000)` so that the pixel stays on or off for 1 second. The microc
 
 ## Optimizing Peformance
 
-If you search the library for the [implementation](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_CircuitPlayground.cpp) of `begin()`, you'll see the function involves a lot of lines of code for the microcontroller to process. The lines `Adafruit_CircuitPlayground cp` and `begin()` only need to be ran once so you can use `cp.setPixelColor()`.
+If you see how `begin()` is [implemented](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_CircuitPlayground.cpp), you'll see the function involves a lot of lines of code for the microcontroller to process. The lines `Adafruit_CircuitPlayground cp` and `begin()` only need to be ran once so you can use `cp.setPixelColor()`.
 
 Update the your sketch as shown:
 

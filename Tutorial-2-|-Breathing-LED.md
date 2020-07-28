@@ -121,8 +121,9 @@ Implement duty cycle changing as shown below:
 Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.4; // 40% duty cycle by default
-int dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
-int dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
+float dutyCyclePeriod = 2000;
+int dutyCycleOnDelay = 0; // milliseconds
+int dutyCycleOffDelay = 0; // milliseconds
 
 bool isRightButtonPressedEarlier = false;
 
@@ -131,8 +132,8 @@ void resetRightButton() {
 }
 
 void updateDutyCycleDelays() {
-  dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
-  dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
+  dutyCycleOnDelay = dutyCyclePeriod * dutyCycle; // milliseconds
+  dutyCycleOffDelay = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
 
   Serial.print("dutyCycleOnDelay: ");
   Serial.println(dutyCycleOnDelay);
@@ -154,6 +155,7 @@ void onRightButtonReleased() {
 
 void setup() {
   cp.begin();
+  updateDutyCycleDelays();
 }
 
 void loop() {

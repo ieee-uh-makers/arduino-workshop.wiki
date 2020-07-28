@@ -15,7 +15,9 @@ Make a Breathing LED toy using your arduino microcontroller board.
 
 ## 50% Duty Cycle
 
-Start making the the toy blink at 50% duty cycle. This means _Pixel 0_ is on 50% of the time and off 50% of the time.
+Create a new sketch and save it as 't2-breathing-led'.
+
+Make the toy blink at 50% duty cycle. This means _Pixel 0_ is on 50% of the time and off 50% of the time.
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>

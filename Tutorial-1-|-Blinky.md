@@ -107,7 +107,7 @@ You use the `Adafruit_CircuitPlayground cp` line to create an object that gives 
 
 You use the `cp.begin()` line to set default options and run setup tasks belonging to the library. When you use this library, you are responsible for calling this function first before calling any other function in the library.
 
-You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color the pixel should be. Red is `r`, green is `g`, and blue is `b`. Valid RGB triplet values range from 0 to 255. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
+You use the `cp.setPixelColor(pixel, r, g, b)` line to pick what pixel you want to update and the [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color the pixel should be. Valid values for `pixel` range from 0 to 10. The parameters `r`, `g`, and `b` stand for are the RGB triplet color components. Valid component values range from 0 to 255. You use RGB (255, 0, 0) to set the pixel red. You use RGB (0, 0, 0) to turn the pixel off.
 
 You use `delay(1000)` so that the pixel stays on or off for 1 second. The microcontroller will not process the next line until the delay is complete.
 
@@ -150,4 +150,47 @@ You move `cp.begin()` to `setup()` so that way the library is initialized just o
 
 Some libraries can have an initialization function like `cp.begin()` that is so poorly written it has a [memory leak] each time the function is ran. As a precaution, try to initialize the library just once and reuse the object representing the library as shown in `loop()` above.
 
+###
+Final Code Review
+
+Make sure your code looks like this:
+
+<details>
+  <summary>t1-blinky</summary>
+  <p>
+```c++
+#include <Adafruit_CircuitPlayground.h>
+
+Adafruit_CircuitPlayground cp;
+
+void setup() {
+  cp.begin();
+}
+
+void loop() {  
+  int pixel = 0; // pixel 0
+  int r = 255; // red component
+  int g = 0; // green component
+  int b = 0; // blue component
+  cp.setPixelColor(pixel, r, g, b);
+
+  delay(1000); // milliseconds
+
+  r = 0; // red component
+  g = 0; // green component
+  b = 0; // blue component
+  cp.setPixelColor(pixel, r, g, b);
+
+  delay(1000); // milliseconds
+}
+```
+  </p>
+</details>
+
+### Summary
+
+* You learned how to create a new _sketch_ or project
+* You used `setPixelColor()` to set a pixel or led light to a color and then turn it off
+* You used `delay()` to make the microcontroller pause before executing the next line of code
+* You learned to reuse an object in _loop()_ order to avoid calling a time expensive initialization function
 

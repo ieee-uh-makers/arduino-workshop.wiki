@@ -121,7 +121,7 @@ Implement duty cycle changing as shown below:
 Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.4; // 40% duty cycle by default
-float dutyCyclePeriod = 2000;
+int dutyCyclePeriod = 2000;
 int dutyCycleOnDelay = 0; // milliseconds
 int dutyCycleOffDelay = 0; // milliseconds
 

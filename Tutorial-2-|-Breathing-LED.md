@@ -85,7 +85,7 @@ Implement the same behavior using `dutyCycle` from the specifications:
 
 Adafruit_CircuitPlayground cp;
 
-float dutyCycle = 0.4; // 50% duty cycle by default
+float dutyCycle = 0.4; // 40% duty cycle by default
 int dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
 int dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
 
@@ -111,33 +111,75 @@ void loop() {
 }
 ```
 
-## Implement Duty Cycle Changing
+## Implementing Duty Cycle Changing
+
+Implement duty cycle changing as shown below:
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>
 
 Adafruit_CircuitPlayground cp;
 
-int dutyCycleDelay = 1000; // milliseconds
+float dutyCycle = 0.4; // 40% duty cycle by default
+int dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
+int dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
+
+bool isRightButtonPressedEarlier = false;
+
+void resetRightButton() {
+  isRightButtonPressedEarlier = false;
+}
+
+void updateDutyCycleDelays() {
+  dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
+  dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
+
+  Serial.print("dutyCycleOnDelay: ");
+  Serial.println(dutyCycleOnDelay);
+
+  Serial.print("dutyCycleOffDelay: ");
+  Serial.println(dutyCycleOffDelay);
+}
+
+void onRightButtonReleased() {
+  dutyCycle += 0.25;
+  
+  if (dutyCycle > 1.0) {
+    dutyCycle = 0.40;
+  }
+
+  updateDutyCycleDelays();
+  resetRightButton();
+}
 
 void setup() {
   cp.begin();
 }
 
-void loop() {  
+void loop() {
   int pixel = 0; // pixel 0
   int r = 255; // red component
   int g = 0; // green component
   int b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleDelay);
+  delay(dutyCycleOnDelay);
 
   r = 0; // red component
   g = 0; // green component
   b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleDelay);
+  delay(dutyCycleOffDelay);
+
+  if (cp.rightButton()) {
+    isRightButtonPressedEarlier = true;
+  }
+
+  if ((!cp.rightButton()) && isRightButtonPressedEarlier) {
+    onRightButtonReleased();
+  }
 }
 ```
+
+Notice the [Serial] object in `updateDutyCycleDelays()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object prints this information to the console which is you can access in Tools > Serial Monitor.

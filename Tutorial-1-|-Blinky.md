@@ -9,7 +9,9 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 * _Pixel 0_ should turn red for 1 second and turn off for 1 second. This pattern should repeat forever.
 * Use the setPixelColor() function of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
 
-_NeoPixels_ is Adafruit's brand of LED strips. RGB stands for the red, green and blue [color model](https://en.wikipedia.org/wiki/RGB_color_model). The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or online knowledge base. This library just documents all functions in a header file.
+_NeoPixels_ is Adafruit's brand of LED strips. Your board comes with 10 [LEDs](https://en.wikipedia.org/wiki/Light-emitting_diode). Adafruit calls each LED a _pixel_. The pixels support the RGB [color model](https://en.wikipedia.org/wiki/RGB_color_model) where red is R, green is G, and B is blue.
+
+The Adafruit Circuit Playground library is poorly documented. A good library will document all the functions in a wiki or an online knowledge base. This library just documents all functions in a header file.
 
 ## Creating a new Sketch in Arduino IDE
 
@@ -31,7 +33,7 @@ To create another new sketch, click File > New. Then save the sketch as _t1-blin
 
 ## Accessing Your Saved Sketches
 
-If your username is _jdoe_ you can find all your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_. Notice your sketches in your project folders have the `.ino` extension.
+If your username is _jdoe_ you can access your sketches in Windows at _C:\Users\jdoe\Documents\Arduino_. Your sketches are stored in project folders named after your sketch. Notice your sketches have the `.ino` extension.
 
 ## Understanding Your New Template Sketch
 
@@ -152,12 +154,12 @@ You move `cp.begin()` to `setup()` so that way the library is initialized just o
 
 Some libraries can have an initialization function like `cp.begin()` that is so poorly written it has a [memory leak] each time the function is ran. As a precaution, try to initialize the library just once and reuse the object representing the library as shown in `loop()` above.
 
-### Final Code Review
+## Final Code Review
 
 Make sure your code looks like this:
 
 <details>
-  <summary>t1-blinky</summary>
+  <summary>t1-blinky.ino</summary>
   <p>
 
 ```c++
@@ -190,10 +192,14 @@ void loop() {
   </p>
 </details>
 
-### Summary
+## Challenge
+
+Make an animation using _pixels_ 0 to 9. You can use a [for loop](https://www.w3schools.com/cpp/cpp_for_loop.asp) to write compact code. You can use this RGB [color picker](https://www.rapidtables.com/web/color/RGB_Color.html) to find interesting colors to use.
+
+## Summary
 
 * You learned how to create a new _sketch_ or project
-* You used `setPixelColor()` to set a pixel or led light to a color and then turn it off
+* You used `setPixelColor()` to set a pixel or LED to a color and then turn it off
 * You used `delay()` to make the microcontroller pause before executing the next line of code
 * You learned to reuse an object in _loop()_ order to avoid calling a time expensive initialization function
 

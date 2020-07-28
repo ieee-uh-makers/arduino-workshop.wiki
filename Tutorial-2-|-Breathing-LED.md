@@ -78,7 +78,9 @@ void loop() {
 }
 ```
 
-Implement the same behavior using `dutyCycle` from the specifications:
+## Define and Use dutyCycle
+
+Implement the same behavior aboe by defining and using `dutyCycle` from the specifications:
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>

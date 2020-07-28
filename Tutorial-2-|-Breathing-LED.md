@@ -99,13 +99,13 @@ void loop() {
   int b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleDelay);
+  delay(dutyCycleOnDelay);
 
   r = 0; // red component
   g = 0; // green component
   b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleDelay);
+  delay(dutyCycleOffDelay);
 }
 ```

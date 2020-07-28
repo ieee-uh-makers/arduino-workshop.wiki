@@ -5,7 +5,7 @@ Make a Blinky toy using your arduino microcontroller board. In this workshop, yo
 ## Specifications
 
 * Use C++ to code the project
-* Use _Pixel 0_ of the [NeoPixels](https://www.adafruit.com/category/168) RGB LED strip integrated in the board for this toy. 
+* Use _Pixel 0_ of the [NeoPixels](https://www.adafruit.com/category/168) RGB LED strip integrated in your board. 
 * _Pixel 0_ should turn red for 1 second and turn off for 1 second. This pattern should repeat forever.
 * Use the setPixelColor() function of the [Adafruit Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground). Documentation on how to use the functions can be found in this [header file](https://github.com/adafruit/Adafruit_CircuitPlayground/blob/master/Adafruit_Circuit_Playground.h).
 

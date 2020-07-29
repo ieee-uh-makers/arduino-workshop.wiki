@@ -309,6 +309,6 @@ void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
 
 void loop() {
   runTask(task1Delay, task1, task1NextRun);
-  runTask(task2Delay, task2, task2NextRun); // always runs with no delay
+  runTask(task2Delay, task2, task2NextRun); // always runs with no delay. we could have called task2() directly
 }
 ```

@@ -190,7 +190,7 @@ Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/commu
 
 _Upload_ the sketch and test the duty cycle changing feature by clicking _right_ button (next to the GND pad). Is the feature responsive?
 
-## Improving the Duty Cycle Changing Feature
+## Improving Duty Cycle Changing
 
 The duty cycle changing feature is not responsive because you have to hold the button down and wait up to 2 seconds for the lines of code below to process before your program can check the button status:
 

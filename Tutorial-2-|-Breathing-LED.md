@@ -210,3 +210,13 @@ cp.setPixelColor(pixel, r, g, b);
 
 delay(dutyCycleOffDelay);
 ```
+
+The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_.
+
+The `loop()` must run two tasks concurrently or close to it. The first task handles turning the led on and off periodically. The second task handles the duty cycle changing feature.
+
+A simple implementation of multitasking is shown below:
+
+```c++
+
+```

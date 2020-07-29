@@ -21,6 +21,8 @@ Run Arduino IDE.
 
 If you haven't created a program or _sketch_ in the Arduino IDE, you'll see the _new sketch template_ shown below:
 
+![New Sketch Template](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/t1-img0.PNG)
+
 Save your file as _t1-blinky_. To do this, click _File > Save As_.
 
 Programs that you write in the Arduino IDE are called _sketches_.

@@ -215,8 +215,100 @@ The responsiveness can be improved by introducing the idea of [multitasking] whe
 
 The `loop()` must run two tasks concurrently or close to it. The first task handles turning the led on and off periodically. The second task handles the duty cycle changing feature.
 
+Try
+
 A simple implementation of multitasking is shown below:
 
 ```c++
+#include <Adafruit_CircuitPlayground.h>
 
+Adafruit_CircuitPlayground cp;
+
+float dutyCycle = 0.4; // 40% duty cycle by default
+float dutyCyclePeriod = 2000;
+int dutyCycleOnDelay = 0; // milliseconds
+int dutyCycleOffDelay = 0; // milliseconds
+
+bool isRightButtonPressedEarlier = false;
+
+void resetRightButton() {
+  isRightButtonPressedEarlier = false;
+}
+
+void updateDutyCycleDelays() {
+  dutyCycleOnDelay = dutyCyclePeriod * dutyCycle; // milliseconds
+  dutyCycleOffDelay = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
+
+  Serial.print("dutyCycleOnDelay: ");
+  Serial.println(dutyCycleOnDelay);
+
+  Serial.print("dutyCycleOffDelay: ");
+  Serial.println(dutyCycleOffDelay);
+}
+
+void onRightButtonReleased() {
+  dutyCycle += 0.25;
+  
+  if (dutyCycle > 1.0) {
+    dutyCycle = 0.40;
+  }
+
+  updateDutyCycleDelays();
+  resetRightButton();
+}
+
+void setup() {
+  cp.begin();
+  updateDutyCycleDelays();
+}
+
+bool isLightOff = true;
+
+unsigned long task1Delay = 0;
+unsigned long task1NextRun = 0;
+void task1() {
+  isLightOff = !isLightOff;
+
+  if (isLightOff) {
+    int pixel = 0; // pixel 0
+    int r = 255; // red component
+    int g = 0; // green component
+    int b = 0; // blue component
+    cp.setPixelColor(pixel, r, g, b);
+    
+    task1Delay = dutyCycleOnDelay;
+  } else {
+    int pixel = 0; // pixel 0
+    int r = 0; // red component
+    int g = 0; // green component
+    int b = 0; // blue component
+    cp.setPixelColor(pixel, r, g, b);
+    
+    task1Delay = dutyCycleOffDelay;
+  }
+}
+
+unsigned long task2Delay = 0;
+unsigned long task2NextRun = 0;
+void task2() {
+  if (cp.rightButton()) {
+    isRightButtonPressedEarlier = true;
+  }
+
+  if ((!cp.rightButton()) && isRightButtonPressedEarlier) {
+    onRightButtonReleased();
+  }
+}
+
+void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
+  if (nextRun < millis()) {
+    callback();
+    nextRun = millis() + d;
+  }
+}
+
+void loop() {
+  runTask(task1Delay, task1, task1NextRun);
+  runTask(task2Delay, task2, task2NextRun); // always runs with no delay
+}
 ```

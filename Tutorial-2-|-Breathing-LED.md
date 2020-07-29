@@ -80,7 +80,7 @@ void loop() {
 
 ## Define and Use dutyCycle
 
-Implement the same behavior aboe by defining and using `dutyCycle` from the specifications:
+Implement the same behavior above by defining and using `dutyCycle` from the specifications:
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>
@@ -188,4 +188,25 @@ void loop() {
 
 Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCycleDelays()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
 
+_Upload_ the sketch and test the duty cycle changing feature by clicking _right_ button (next to the GND pad). Is the feature responsive?
 
+## Improving the Duty Cycle Changing Feature
+
+The duty cycle changing feature is not responsive because you have to hold the button down and wait up to 2 seconds for the lines of code below to process before your program can check the button status:
+
+```c++
+int pixel = 0; // pixel 0
+int r = 255; // red component
+int g = 0; // green component
+int b = 0; // blue component
+cp.setPixelColor(pixel, r, g, b);
+
+delay(dutyCycleOnDelay);
+
+r = 0; // red component
+g = 0; // green component
+b = 0; // blue component
+cp.setPixelColor(pixel, r, g, b);
+
+delay(dutyCycleOffDelay);
+```

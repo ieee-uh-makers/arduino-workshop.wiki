@@ -233,18 +233,38 @@ void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
 
 The `d` variable is how long the program should wait before calling the `callback` function. The `callback` variable is your task. The `nextRun` variable is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
 
-An example of how to use `runTask()` is provided below:
+An example of how to use `runTask()` is shown below:
 
 ```c++
-int myTaskDelay = 2000; // milliseconds
-int myTaskNextRunTime = 0;
-void myTask() {
-  // stuff goes here
-  // tip: your task able to change myTaskDelay from inside the task!
+unsigned long task1Interval = 1000; // runs every 1000 milliseconds
+unsigned long task1NextRun = 0;
+void task1() {
+  Serial.println("task 1 is running ...");
+  // if you wanted to you could change task1Interval from inside this task!
 }
 
-loop() {
-  runTask(myTaskDelay, myTask, myTaskNextRunTime);
+unsigned long task2Interval = 1000; // an interval of 0 would make the task run with no delay
+unsigned long task2NextRun = 0;
+void task2() {
+  Serial.println("task 2 is running ...");
+}
+
+void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
+  if (nextRun < millis()) {
+    callback();
+    nextRun = millis() + d;
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+}
+
+void loop() {
+  runTask(task1Interval, task1, task1NextRun);
+  runTask(task2Interval, task2, task2NextRun);
 }
 ```
 

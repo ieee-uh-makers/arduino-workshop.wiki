@@ -1,6 +1,6 @@
 # Making a Blinky
 
-Make a Blinky toy using your arduino microcontroller board. In this workshop, your board will be the Adafruit Circuit Playground Express.
+Make a Blinky toy using your arduino microcontroller board. In this workshop, your board will be the Adafruit Circuit Playground Express. An overview of the board's features can be found [here](https://learn.adafruit.com/adafruit-circuit-playground-express?view=all).
 
 ## Specifications
 

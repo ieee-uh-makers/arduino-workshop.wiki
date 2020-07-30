@@ -211,13 +211,45 @@ cp.setPixelColor(pixel, r, g, b);
 delay(dutyCycleOffDelay);
 ```
 
-The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_.
+The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
 
-The `loop()` must run two tasks concurrently or close to it. The first task handles turning the led on and off periodically. The second task handles the duty cycle changing feature.
+Use the function below to create your first implementation of multitasking:
 
-Try
+```c++
+void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
+  if (nextRun < millis()) {
+    callback();
+    nextRun = millis() + d;
+  }
+}
+```
 
-A simple implementation of multitasking is shown below:
+The `d` variable is how long the program should wait before calling the `callback` function. The `callback` variable is your task. The `nextRun` variable is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
+
+An example of how to use `runTask()` is provided below:
+
+```c++
+int myTaskDelay = 2000; // milliseconds
+int myTaskNextRunTime = 0;
+void myTask() {
+  // stuff goes here
+  // tip: your task able to change myTaskDelay from inside the task!
+}
+
+loop() {
+  runTask(myTaskDelay, myTask, myTaskNextRunTime);
+}
+```
+
+Create a `void task1()` function and move the code for turning the led on and off periodically into it. Create a global variable `isLightOff` to track if the light is on or off so you can update the delay for `task1()` correctly.
+
+Create a `void task2()` function and moving the code for handling the duty cycle changing feature into it.
+
+Your implementation should be comparable to the code below:
+
+<details>
+  <summary>t1-blinky.ino using the first implementation of multitasking</summary>
+  <p>
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>
@@ -311,4 +343,7 @@ void loop() {
   runTask(task1Delay, task1, task1NextRun);
   runTask(task2Delay, task2, task2NextRun); // always runs with no delay. we could have called task2() directly
 }
+
 ```
+  </p>
+</details>

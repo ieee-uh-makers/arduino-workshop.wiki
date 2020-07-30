@@ -363,9 +363,9 @@ void loop() {
 
 The first implementation has two problems. First, you are not able to use a `delay()` in your tasks or you will cause the program to stop executing any code until `delay()` is completed. This breaks your multitasking implementation. Second, `millis()` loops back to zero after about 40 days. This is because the function returns an `unsigned long` result which has a finite amount of bits to represent time.
 
-You should use the the [freertos](https://create.arduino.cc/projecthub/feilipu/using-freertos-multi-tasking-in-arduino-ebc3cc) library to implement multitasking instead of the `runTask()` function you used earlier. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
+Implement multitasking using the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
 
-Install the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_. The library is a port of the [freertos](https://www.freertos.org/) project. You should use the project's documentation located [here](https://www.freertos.org/a00106.html) to understand the features of the library.
+The library needs to be installed in the Arduino IDE. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_. The library is a port of the [freertos](https://www.freertos.org/) project. You should use the project's documentation located [here](https://www.freertos.org/a00106.html) to understand the features of the library.
 
 An example of how to use the library is shown below:
 
@@ -407,9 +407,9 @@ void loop() {
 }
 ```
 
-The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a the task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the register in the microprocessor.
+The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register).
 
-An multitasking implementation of the library is shown below:
+Your implementation should be comparable to the code below:
 
 <details>
   <summary>t2-breathing-led.ino using the second implementation of multitasking</summary>

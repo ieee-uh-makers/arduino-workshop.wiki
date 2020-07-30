@@ -363,6 +363,7 @@ An implementation of the library is show below:
 <details>
   <summary>t2-breathing-led.ino using the second implementation of multitasking</summary>
   <p>
+
 ```c++
 #include <FreeRTOS_SAMD21.h>
 #include <Adafruit_CircuitPlayground.h>

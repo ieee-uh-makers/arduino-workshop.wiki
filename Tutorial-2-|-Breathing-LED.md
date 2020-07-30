@@ -213,6 +213,8 @@ delay(dutyCycleOffDelay); // you have to hold the button down up to 2 seconds to
 
 The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
 
+### First implementation
+
 Use the function below to create your first implementation of multitasking:
 
 ```c++
@@ -347,3 +349,5 @@ void loop() {
 ```
   </p>
 </details>
+
+### Second implementation

@@ -208,7 +208,7 @@ g = 0; // green component
 b = 0; // blue component
 cp.setPixelColor(pixel, r, g, b);
 
-delay(dutyCycleOffDelay);
+delay(dutyCycleOffDelay); // you have to hold the button down up to 2 seconds to get to this point!
 ```
 
 The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.

@@ -365,7 +365,7 @@ The first implementation has two problems. First, you are not able to use a `del
 
 You should use the the [freertos](https://create.arduino.cc/projecthub/feilipu/using-freertos-multi-tasking-in-arduino-ebc3cc) library to implement multitasking instead of the `runTask()` function you used earlier. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
 
-Install the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_.
+Install the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_. The library is a port of the [freertos](https://www.freertos.org/) project. You should use the project's documentation located [here](https://www.freertos.org/a00106.html) to understand the features of the library.
 
 An example of how to use the library is shown below:
 
@@ -378,30 +378,36 @@ void task1(void* parameter) {
   
   for (; ;) {
     Serial.println("task 1 is running ...");
-    vTaskDelay(1000); // milliseconds. use this instead of delay()
+    Serial.print("record minimum of free bytes in the stack: ");
+    Serial.println(uxTaskGetStackHighWaterMark(task1Handle));
+    vTaskDelay(1000); // Milliseconds. Use this instead of delay()
   }
 }
 
 void setup() {
   Serial.begin(115200);
-  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  delay(2000); // Prevents usb driver crash on startup for this specific board, do not omit this
   Serial.println("serial ready");
 
   xTaskCreate(
     task1,         // Task function
     "task1",       // Name of task
-    256,           // Stack size of task.
+    256,           // Stack size of the task.
     NULL,          // Parameter of the task
     1,             // Priority of the task
-    &task2Handle); // Task handle to keep track of created task
+    &task1Handle); // Task handle to keep track of created task
 
   vTaskStartScheduler(); // Start the RTOS, this function will never return and will schedule the tasks.
+
+  Serial.println("the scheduler failed!"); // Hopefully, this line never runs
 }
 
 void loop() {
-  // just put code here that doesn't use delay()
+  // Just put code here that doesn't use delay()
 }
 ```
+
+The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a the task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the register in the microprocessor.
 
 An multitasking implementation of the library is shown below:
 

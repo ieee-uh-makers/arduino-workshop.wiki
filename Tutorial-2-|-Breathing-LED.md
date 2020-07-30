@@ -351,3 +351,13 @@ void loop() {
 </details>
 
 ### Second implementation
+
+The first implementation has two problems. First, you are not able to use a `delay()` in your tasks or you will cause the program to stop executing any code until `delay()` is completed. This breaks your multitasking implementation. Second, `millis()` loops back to zero after about 40 days. This is because the function returns an `unsigned long` result which has a finite amount of bits to represent time.
+
+You should use the the [free rtos](https://create.arduino.cc/projecthub/feilipu/using-freertos-multi-tasking-in-arduino-ebc3cc) library to implement multitasking instead of the `runTask` function you used earlier.
+
+An implementation of the library is show below:
+
+```c++
+
+```

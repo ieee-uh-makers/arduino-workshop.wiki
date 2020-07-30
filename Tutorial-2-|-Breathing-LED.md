@@ -248,7 +248,7 @@ Create a `void task2()` function and moving the code for handling the duty cycle
 Your implementation should be comparable to the code below:
 
 <details>
-  <summary>t1-blinky.ino using the first implementation of multitasking</summary>
+  <summary>t2-breathing-led.ino using the first implementation of multitasking</summary>
   <p>
 
 ```c++

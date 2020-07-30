@@ -360,6 +360,119 @@ Install the _freertos_ library for Circuit Playground Express. To do this, click
 
 An implementation of the library is show below:
 
+<details>
+  <summary>t2-breathing-led.ino using the second implementation of multitasking</summary>
+  <p>
 ```c++
+#include <FreeRTOS_SAMD21.h>
+#include <Adafruit_CircuitPlayground.h>
+
+Adafruit_CircuitPlayground cp;
+
+float dutyCycle = 0.4; // 40% duty cycle by default
+float dutyCyclePeriod = 2000;
+int dutyCycleOnDelay = 0; // milliseconds
+int dutyCycleOffDelay = 0; // milliseconds
+
+bool isRightButtonPressedEarlier = false;
+
+void resetRightButton() {
+  isRightButtonPressedEarlier = false;
+}
+
+void updateDutyCycleDelays() {
+  dutyCycleOnDelay = dutyCyclePeriod * dutyCycle; // milliseconds
+  dutyCycleOffDelay = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
+
+  Serial.print("dutyCycleOnDelay: ");
+  Serial.println(dutyCycleOnDelay);
+
+  Serial.print("dutyCycleOffDelay: ");
+  Serial.println(dutyCycleOffDelay);
+}
+
+void onRightButtonReleased() {
+  dutyCycle += 0.25;
+  
+  if (dutyCycle > 1.0) {
+    dutyCycle = 0.40;
+  }
+
+  updateDutyCycleDelays();
+  resetRightButton();
+}
+
+TaskHandle_t task1Handle;
+void task1(void* parameter) {
+  Serial.println("task 1 started");
+  
+  for (; ;) {
+    int pixel = 0; // pixel 0
+    int r = 255; // red component
+    int g = 0; // green component
+    int b = 0; // blue component
+    cp.setPixelColor(pixel, r, g, b);
+  
+    vTaskDelay(dutyCycleOnDelay);
+
+    pixel = 0; // pixel 0
+    r = 0; // red component
+    g = 0; // green component
+    b = 0; // blue component
+    cp.setPixelColor(pixel, r, g, b);
+      
+    vTaskDelay(dutyCycleOffDelay);
+  }
+}
+
+TaskHandle_t task2Handle;
+void task2(void* parameter) { // the parameter is unused
+  Serial.println("task 2 started");
+  
+  for (; ;) {
+    if (cp.rightButton()) {
+      isRightButtonPressedEarlier = true;
+    }
+
+    if ((!cp.rightButton()) && isRightButtonPressedEarlier) {
+      onRightButtonReleased();
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+
+  cp.begin();
+  
+  updateDutyCycleDelays();
+
+  xTaskCreate(
+    task1,         // Task function
+    "task1",       // Name of task
+    256,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task1Handle); // Task handle to keep track of created task
+    
+  xTaskCreate(
+    task2,         // Task function
+    "task2",       // Name of task
+    256,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task2Handle); // Task handle to keep track of created task
+
+  vTaskStartScheduler(); // Start the RTOS, this function will never return and will schedule the tasks.
+}
+
+void loop() {
+  // for task2, we have chose not to use xTaskCreate() and just call task2() directly
+  // task2(NULL);
+}
 
 ```
+  </p>
+</details>

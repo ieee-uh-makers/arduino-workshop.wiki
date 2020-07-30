@@ -337,6 +337,7 @@ void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
 }
 
 void setup() {
+  Serial.begin(115200);
   cp.begin();
   updateDutyCycleDelays();
 }

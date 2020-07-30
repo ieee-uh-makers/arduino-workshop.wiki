@@ -156,7 +156,12 @@ void onRightButtonReleased() {
 }
 
 void setup() {
+  Serial.begin(115200);
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+
   cp.begin();
+
   updateDutyCycleDelays();
 }
 
@@ -338,7 +343,11 @@ void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
 
 void setup() {
   Serial.begin(115200);
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+
   cp.begin();
+
   updateDutyCycleDelays();
 }
 
@@ -443,7 +452,7 @@ void task2(void* parameter) { // the parameter is unused
 
 void setup() {
   Serial.begin(115200);
-  delay(1000); // prevents usb driver crash on startup for this specific board, do not omit this
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
   Serial.println("serial ready");
 
   cp.begin();

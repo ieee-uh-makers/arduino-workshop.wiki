@@ -356,6 +356,8 @@ The first implementation has two problems. First, you are not able to use a `del
 
 You should use the the [free rtos](https://create.arduino.cc/projecthub/feilipu/using-freertos-multi-tasking-in-arduino-ebc3cc) library to implement multitasking instead of the `runTask()` function you used earlier. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
 
+Install the _freertos_ library for Circuit Playground Express. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_.
+
 An implementation of the library is show below:
 
 ```c++

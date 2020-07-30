@@ -473,7 +473,6 @@ void loop() {
   // for task2, we have chose not to use xTaskCreate() and just call task2() directly
   // task2(NULL);
 }
-
 ```
   </p>
 </details>

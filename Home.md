@@ -78,7 +78,7 @@ You should see the Arduino IDE below:
 
 ### Step 4
 
-In this workshop, you'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a microcontroller, and built-in hardware like sensors and touch inputs. An overview of the board is given [here](https://learn.adafruit.com/adafruit-circuit-playground-express?view=all). You'll first use the built-in hardware to complete our lessons and then with discrete hardware components. We need to enable support for our board in the Arduino IDE.
+In this workshop, you'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a [SAMD](https://en.wikipedia.org/wiki/Atmel_ARM-based_processors#SAMD) based microprocessor, and built-in hardware such as sensors and touch inputs. An overview of the board is given [here](https://learn.adafruit.com/adafruit-circuit-playground-express?view=all). You'll first use the built-in hardware to complete our lessons and then with discrete hardware components.
 
 Install SAMD Support in the Arduino IDE. To do this, click _Tools > Boards Manager ..._ as shown below:
 
@@ -120,7 +120,7 @@ The upload might fail with this error: _Couldn't find a Board on the selected po
 
 In _Device Manager_, locate _Ports (COM & LPT)_. Unplug and plug your Circuit Playground Express board. The COM port that appears in the list of ports is the one you need to set your Arduino IDE to upload to.
 
-Let's pretend we determine the board was on COM port 6 as shown below:
+Let's pretend you determined the board was on COM port 6 as shown below:
 
 ![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test3-board.PNG)
 

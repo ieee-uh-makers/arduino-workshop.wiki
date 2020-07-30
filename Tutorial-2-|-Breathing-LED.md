@@ -289,11 +289,6 @@ void onRightButtonReleased() {
   resetRightButton();
 }
 
-void setup() {
-  cp.begin();
-  updateDutyCycleDelays();
-}
-
 bool isLightOff = true;
 
 unsigned long task1Delay = 0;
@@ -337,6 +332,11 @@ void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
     callback();
     nextRun = millis() + d;
   }
+}
+
+void setup() {
+  cp.begin();
+  updateDutyCycleDelays();
 }
 
 void loop() {

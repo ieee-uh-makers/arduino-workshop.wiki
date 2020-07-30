@@ -363,11 +363,47 @@ void loop() {
 
 The first implementation has two problems. First, you are not able to use a `delay()` in your tasks or you will cause the program to stop executing any code until `delay()` is completed. This breaks your multitasking implementation. Second, `millis()` loops back to zero after about 40 days. This is because the function returns an `unsigned long` result which has a finite amount of bits to represent time.
 
-You should use the the [free rtos](https://create.arduino.cc/projecthub/feilipu/using-freertos-multi-tasking-in-arduino-ebc3cc) library to implement multitasking instead of the `runTask()` function you used earlier. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
+You should use the the [freertos](https://create.arduino.cc/projecthub/feilipu/using-freertos-multi-tasking-in-arduino-ebc3cc) library to implement multitasking instead of the `runTask()` function you used earlier. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
 
-Install the _freertos_ library for Circuit Playground Express. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_.
+Install the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_.
 
-An implementation of the library is show below:
+An example of how to use the library is shown below:
+
+```c++
+#include <FreeRTOS_SAMD21.h>
+
+TaskHandle_t task1Handle;
+void task1(void* parameter) {
+  Serial.println("task 1 started");
+  
+  for (; ;) {
+    Serial.println("task 1 is running ...");
+    vTaskDelay(1000); // milliseconds. use this instead of delay()
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+
+  xTaskCreate(
+    task1,         // Task function
+    "task1",       // Name of task
+    256,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task2Handle); // Task handle to keep track of created task
+
+  vTaskStartScheduler(); // Start the RTOS, this function will never return and will schedule the tasks.
+}
+
+void loop() {
+  // just put code here that doesn't use delay()
+}
+```
+
+An multitasking implementation of the library is shown below:
 
 <details>
   <summary>t2-breathing-led.ino using the second implementation of multitasking</summary>

@@ -362,7 +362,7 @@ void loop() {
 Modify the example to use your code from the previous section. Do this using 3 steps:
 
 #### Step 1
-Move global variables, functions, and [preprocessor directives](http://www.cplusplus.com/doc/tutorial/preprocessor/) to the top of the example you are modifying.
+Move global variables, functions, and [preprocessor directives](http://www.cplusplus.com/doc/tutorial/preprocessor/) from the previous section to the top of the example.
 
 #### Step 2
 Move the code for turning the led on and off into `task1()`. Do not use [delay()](https://www.arduino.cc/reference/en/language/functions/time/delay/) in `task1()` to control how long the light stays on or off. Instead, use [conditional](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) logic to update `task1Interval` from inside `task1()`. Create a global _bool_ variable `isLightOff` that `task1()` can use to remember changes in the light status and update `task1Interval` correctly.

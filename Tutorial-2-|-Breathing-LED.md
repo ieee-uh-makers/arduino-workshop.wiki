@@ -939,3 +939,15 @@ The code adds two tasks called `task3()` and `task4()` where `task3()` is respon
 The code above uses [exp()](http://www.cplusplus.com/reference/cmath/exp/) to create an interesting non-linear breathing animation similar to a capacitor charging or discharging.
   </p>
 </details>
+
+## Challenge
+
+Create a unique animation when the _right_ and _left_ buttons are held down.
+
+## Summary
+
+* You configured an LED's color using `cp.setPixelColor()`
+* You read the status of a button using `cp.rightButton()` and `cp.leftButton()`
+* You learned calling `delay()` in one feature can adversely affect features your program is suppose to service at all times
+* You implemented basic multitasking using millis(), a function for reading how many milliseconds that passed since the board powered on
+* You implemented true multitasking using the [freertos](https://www.freertos.org/) library

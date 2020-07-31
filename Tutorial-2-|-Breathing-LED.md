@@ -393,7 +393,8 @@ An example of how to use the library is shown below:
 #include <FreeRTOS_SAMD21.h>
 
 TaskHandle_t task1Handle;
-void task1(void* parameter) {
+
+void task1(void* parameter) { // the parameter is not used in this example
   Serial.println("task 1 started");
   
   for (; ;) {
@@ -401,6 +402,19 @@ void task1(void* parameter) {
     Serial.print("record minimum of free bytes in the stack: ");
     Serial.println(uxTaskGetStackHighWaterMark(task1Handle));
     vTaskDelay(1000); // Milliseconds. Use this instead of delay()
+  }
+}
+
+TaskHandle_t task2Handle;
+
+void task2(void* parameter) {
+  Serial.println("task 2 started");
+  
+  for (; ;) {
+    Serial.println("task 2 is running ...");
+    Serial.print("record minimum of free bytes in the stack: ");
+    Serial.println(uxTaskGetStackHighWaterMark(task1Handle));
+    vTaskDelay(1000);
   }
 }
 
@@ -417,6 +431,14 @@ void setup() {
     1,             // Priority of the task
     &task1Handle); // Task handle to keep track of created task
 
+  xTaskCreate(
+    task2,         // Task function
+    "task2",       // Name of task
+    256,           // Stack size of the task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task2Handle); // Task handle to keep track of created task
+
   vTaskStartScheduler(); // Start the RTOS, this function will never return and will schedule the tasks.
 
   Serial.println("the scheduler failed!"); // Hopefully, this line never runs
@@ -427,7 +449,11 @@ void loop() {
 }
 ```
 
-The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register).
+In this implementation, we don't have to worry about maintaining a variable like `task1NextRun` because the _freertos scheduler_ handles this behind the scenes. We also get to implement a pause in our task that doesn't impact other tasks by calling [vTaskDelay()](https://www.freertos.org/a00127.html).
+
+Look at the structure of `task1()`. A _freertos_ task must have an _infinite loop_ that never returns. If the function returns, the next time _freertos_ runs the task the program will crash. In `task1()` we implement this using `for (; ;)`. Alternatively, we could have used `while (1)`. If you need the task to run some code once, put it before the infinite loop.
+
+Use `xTaskCreate()` to add a task to the _freertos scheduler_. The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register). After you added your tasks, call [vTaskStartScheduler()] to start the _freertos scheduler_.
 
 Your implementation should be comparable to the code below:
 

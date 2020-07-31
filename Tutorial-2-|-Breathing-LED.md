@@ -284,7 +284,9 @@ Upload your sketch and test the duty cycle changing feature by clicking _right_ 
 
 ## Improving Duty Cycle Changing
 
-If the you uploaded is comparable to the code in the previous section, then duty cycle changing feature is not responsive. Locate the lines of code below: 
+If the you uploaded is comparable to the code in the previous section, then your duty cycle changing feature is not responsive.
+
+To help explain why, locate the lines of code below: 
 
 ```c++
 int pixel = 0; // pixel 0

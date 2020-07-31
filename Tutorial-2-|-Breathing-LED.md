@@ -47,37 +47,52 @@ void loop() {
 }
 ```
 
-Make the delay parameters variables that can be updated later:
+Add these lines above `setup()`:
+
+```c++
+int dutyCycleOnPeriod = 200;
+int dutyCycleOffPeriod = 1800;
+```
+
+Update the [delay()](https://www.arduino.cc/reference/en/language/functions/time/delay/) functions to use `dutyCycleOnPeriod` and `dutyCycleOffPeriod`.
+
+Your code should be comparable to the code below:
+
+<details>
+  <summary>t2-breathing-led.ino</summary>
+  <p>
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>
 
 Adafruit_CircuitPlayground cp;
 
-int dutyCycleOnDelay = 200; // milliseconds
-int dutyCycleOffDelay = 1800; // milliseconds
+int dutyCycleOnPeriod = 200;
+int dutyCycleOffPeriod = 1800;
 
 void setup() {
   cp.begin();
 }
 
-void loop() {  
+void loop() {
   int pixel = 0; // pixel 0
   int r = 255;   // red component
   int g = 0;     // green component
   int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleOnDelay);
+  delay(dutyCycleOnPeriod);
 
   r = 0;
   g = 0;
   b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleOffDelay);
+  delay(dutyCycleOffPeriod);
 }
 ```
+  </p>
+</details>
 
 ## Define and Use dutyCycle
 
@@ -90,7 +105,7 @@ int dutyCyclePeriod = 2000; // milliseconds
 
 Implement the behavior of the program in the previous section by using `dutyCycle` and `dutyCyclePeriod` to calculate `dutyCycleOnPeriod` and `dutyCycleOffDelay`.
 
-Your implementation should look like the code below:
+Your implementation should be comparable to the code below:
 <details>
   <summary>t2-breathing-led.ino</summary>
   <p>
@@ -533,17 +548,17 @@ void task1(void* parameter) {
   
   for (; ;) {
     int pixel = 0; // pixel 0
-    int r = 255; // red component
-    int g = 0; // green component
-    int b = 0; // blue component
+    int r = 255;   // red component
+    int g = 0;     // green component
+    int b = 0;     // blue component
     cp.setPixelColor(pixel, r, g, b);
   
     vTaskDelay(dutyCycleOnPeriod);
 
-    pixel = 0; // pixel 0
-    r = 0; // red component
-    g = 0; // green component
-    b = 0; // blue component
+    pixel = 0;
+    r = 0;
+    g = 0;
+    b = 0;
     cp.setPixelColor(pixel, r, g, b);
       
     vTaskDelay(dutyCycleOffPeriod);

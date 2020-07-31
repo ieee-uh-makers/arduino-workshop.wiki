@@ -695,7 +695,9 @@ Recall from the specification 'when the _left_ button is held down, _Pixel 0_ mu
 
 You can use `cp.leftButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of conditional logic is shown in _Implementing Duty Cycle Changing_.
 
-Implement breathing. Your code should be comparable to the code below:
+Implement breathing. Use `cp.setBrightness(level)` to set the brightness of the LED strip where level must be an integer between 0 and 255. A `maxBrightness` level half of 255 is recommended since the LED can get uncomfortably bright. The default brightness level of the LED strip is 20. You may create as many tasks as you'd like to implement your animation.
+
+Your code should be comparable to the code below:
 
 <details>
   <summary>breathing-led.ino</summary>
@@ -931,5 +933,9 @@ void loop() {
   // Just put code here that doesn't call delay()
 }
 ```
+
+The code adds two tasks called `task3()` and `task4()` where `task3()` is responsible for calling `onLeftButtonReleased()` and `task4() is responsible for the breathing animation while the _left_ button is held down.
+
+The code above uses [exp()](http://www.cplusplus.com/reference/cmath/exp/) to create an interesting non-linear breathing animation similar to a capacitor charging or discharging.
   </p>
 </details>

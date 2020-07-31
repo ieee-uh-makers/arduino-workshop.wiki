@@ -116,14 +116,14 @@ void loop() {
   int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleOnDelay);
+  delay(dutyCycleOnPeriod);
 
   r = 0;
   g = 0;
   b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleOffDelay);
+  delay(dutyCycleOffPeriod);
 }
 ```
   </p>
@@ -188,14 +188,14 @@ void loop() {
   int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleOnDelay);
+  delay(dutyCycleOnPeriod);
 
   r = 0;
   g = 0;
   b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(dutyCycleOffDelay);
+  delay(dutyCycleOffPeriod);
 
   if (cp.rightButton()) {
     isRightButtonPressedEarlier = true;
@@ -207,7 +207,7 @@ void loop() {
 }
 ```
 
-Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCycleDelays()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
+Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCyclePeriods()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
 
 _Upload_ the sketch and test the duty cycle changing feature by clicking _right_ button (next to the GND pad). Is the feature responsive?
 
@@ -217,19 +217,19 @@ The duty cycle changing feature is not responsive because you have to hold the b
 
 ```c++
 int pixel = 0; // pixel 0
-int r = 255; // red component
-int g = 0; // green component
-int b = 0; // blue component
+int r = 255;   // red component
+int g = 0;     // green component
+int b = 0;     // blue component
 cp.setPixelColor(pixel, r, g, b);
 
-delay(dutyCycleOnDelay);
+delay(dutyCycleOnPeriod);
 
-r = 0; // red component
-g = 0; // green component
-b = 0; // blue component
+r = 0;
+g = 0;
+b = 0;
 cp.setPixelColor(pixel, r, g, b);
 
-delay(dutyCycleOffDelay); // you have to hold the button down up to 2 seconds to get to this point!
+delay(dutyCycleOffPeriod); // you have to hold the button down up to 2 seconds to get to this point!
 ```
 
 The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
@@ -247,7 +247,7 @@ void runTask(unsigned long& interval, void (*callback)(), unsigned long& nextRun
 }
 ```
 
-The `interval` is how long the program should wait before calling the `callback` function. The `callback` is the name of your task function. The `nextRun` is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
+The `interval` is how long the program should wait before calling the `callback` function again. The `callback` is the name of your task function. The `nextRun` is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
 
 An example of how to use `runTask()` is shown below:
 
@@ -308,8 +308,8 @@ Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.1; // 10% duty cycle by default
 int dutyCyclePeriod = 2000;
-int dutyCycleOnDelay = 0; // milliseconds
-int dutyCycleOffDelay = 0; // milliseconds
+int dutyCycleOnPeriod = 0; // milliseconds
+int dutyCycleOffPeriod = 0; // milliseconds
 
 bool isRightButtonPressedEarlier = false;
 
@@ -318,14 +318,14 @@ void resetRightButton() {
 }
 
 void updateDutyCycleDelays() {
-  dutyCycleOnDelay = dutyCyclePeriod * dutyCycle; // milliseconds
-  dutyCycleOffDelay = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
+  dutyCycleOnPeriod = dutyCyclePeriod * dutyCycle; // milliseconds
+  dutyCycleOffPeriod = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
 
-  Serial.print("dutyCycleOnDelay: ");
-  Serial.println(dutyCycleOnDelay);
+  Serial.print("dutyCycleOnPeriod: ");
+  Serial.println(dutyCycleOnPeriod);
 
-  Serial.print("dutyCycleOffDelay: ");
-  Serial.println(dutyCycleOffDelay);
+  Serial.print("dutyCycleOffPeriod: ");
+  Serial.println(dutyCycleOffPeriod);
 }
 
 void onRightButtonReleased() {
@@ -335,7 +335,7 @@ void onRightButtonReleased() {
     dutyCycle = 0.1;
   }
 
-  updateDutyCycleDelays();
+  updateDutyCyclePeriods();
   resetRightButton();
 }
 
@@ -348,20 +348,20 @@ void task1() {
 
   if (isLightOff) {
     int pixel = 0; // pixel 0
-    int r = 255; // red component
-    int g = 0; // green component
-    int b = 0; // blue component
+    int r = 255;   // red component
+    int g = 0;     // green component
+    int b = 0;     // blue component
     cp.setPixelColor(pixel, r, g, b);
     
-    task1Interval = dutyCycleOnDelay;
+    task1Interval = dutyCycleOnPeriod;
   } else {
-    int pixel = 0; // pixel 0
-    int r = 0; // red component
-    int g = 0; // green component
-    int b = 0; // blue component
+    int pixel = 0;
+    int r = 0;
+    int g = 0;
+    int b = 0;
     cp.setPixelColor(pixel, r, g, b);
     
-    task1Interval = dutyCycleOffDelay;
+    task1Interval = dutyCycleOffPeriod;
   }
 }
 
@@ -377,10 +377,10 @@ void task2() {
   }
 }
 
-void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
+void runTask(unsigned long& interval, void (*callback)(), unsigned long& nextRun) {
   if (nextRun < millis()) {
     callback();
-    nextRun = millis() + d;
+    nextRun = millis() + interval;
   }
 }
 
@@ -391,7 +391,7 @@ void setup() {
 
   cp.begin();
 
-  updateDutyCycleDelays();
+  updateDutyCyclePeriods();
 }
 
 void loop() {
@@ -495,9 +495,9 @@ Your implementation should be comparable to the code below:
 Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.1; // 10% duty cycle by default
-float dutyCyclePeriod = 2000;
-int dutyCycleOnDelay = 0; // milliseconds
-int dutyCycleOffDelay = 0; // milliseconds
+float dutyCyclePeriod = 2000; // milliseconds
+int dutyCycleOnPeriod = 0; 
+int dutyCycleOffPeriod = 0;
 
 bool isRightButtonPressedEarlier = false;
 
@@ -506,14 +506,14 @@ void resetRightButton() {
 }
 
 void updateDutyCycleDelays() {
-  dutyCycleOnDelay = dutyCyclePeriod * dutyCycle; // milliseconds
-  dutyCycleOffDelay = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
+  dutyCycleOnPeriod = dutyCyclePeriod * dutyCycle;
+  dutyCycleOffPeriod = dutyCyclePeriod * (1 - dutyCycle);
 
-  Serial.print("dutyCycleOnDelay: ");
-  Serial.println(dutyCycleOnDelay);
+  Serial.print("dutyCycleOnPeriod: ");
+  Serial.println(dutyCycleOnPeriod);
 
-  Serial.print("dutyCycleOffDelay: ");
-  Serial.println(dutyCycleOffDelay);
+  Serial.print("dutyCycleOffPeriod: ");
+  Serial.println(dutyCycleOffPeriod);
 }
 
 void onRightButtonReleased() {
@@ -523,7 +523,7 @@ void onRightButtonReleased() {
     dutyCycle = 0.1;
   }
 
-  updateDutyCycleDelays();
+  updateDutyCyclePeriods();
   resetRightButton();
 }
 
@@ -538,7 +538,7 @@ void task1(void* parameter) {
     int b = 0; // blue component
     cp.setPixelColor(pixel, r, g, b);
   
-    vTaskDelay(dutyCycleOnDelay);
+    vTaskDelay(dutyCycleOnPeriod);
 
     pixel = 0; // pixel 0
     r = 0; // red component
@@ -546,7 +546,7 @@ void task1(void* parameter) {
     b = 0; // blue component
     cp.setPixelColor(pixel, r, g, b);
       
-    vTaskDelay(dutyCycleOffDelay);
+    vTaskDelay(dutyCycleOffPeriod);
   }
 }
 
@@ -572,7 +572,7 @@ void setup() {
 
   cp.begin();
   
-  updateDutyCycleDelays();
+  updateDutyCyclePeriods();
 
   xTaskCreate(
     task1,         // Task function
@@ -594,7 +594,7 @@ void setup() {
 }
 
 void loop() {
-  // for task2, we have chose not to use xTaskCreate() and just call task2() directly
+  // for task2, we have chose not to use xTaskCreate() and just call task2() directly like this:
   // task2(NULL);
 }
 ```

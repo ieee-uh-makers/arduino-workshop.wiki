@@ -155,7 +155,7 @@ void loop() {
   </p>
 </details>
 
-## Implementing Duty Cycle Changing
+## Implement Duty Cycle Changing
 
 Recall from the specifications that "when the _right_ button is pressed and released, the toy should change duty cycles".
 
@@ -196,7 +196,7 @@ void loop() {
 
 Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCyclePeriods()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
 
-Adapt the example above to use the code from the previous section in order to implement duty cycle changing. Depending on your skill, your code may not closely resemble the code below:
+Modify the example to use your code from the previous section in order to implement _duty cycle changing_. Depending on your skill, your code may not closely resemble the code below:
 
 <details>
   <summary>t2-breathing-led.ino</summary>
@@ -280,11 +280,11 @@ void loop() {
   <p>
 </details>
 
-_Upload_ your sketch and test the duty cycle changing feature by clicking _right_ button (next to the GND pad). Is the feature responsive?
+Upload your sketch and test the duty cycle changing feature by clicking _right_ button (next to the _GND_ pad). Is the feature responsive?
 
 ## Improving Duty Cycle Changing
 
-If the you uploaded is comparable to the code in the previous section, then duty cycle changing feature is not responsive. This is because you have to hold the _right_ button down and wait up to 2 seconds for the lines of code below to process before your program checks the button's status:
+If the you uploaded is comparable to the code in the previous section, then duty cycle changing feature is not responsive. Locate the lines of code below: 
 
 ```c++
 int pixel = 0; // pixel 0
@@ -302,6 +302,8 @@ cp.setPixelColor(pixel, r, g, b);
 
 delay(dutyCycleOffPeriod); // you have to hold the button down up to 2 seconds to get to this point!
 ```
+
+You have to hold the _right_ button down and wait up to 2 seconds for those lines to process before `cp.rightButton()` get the button status.
 
 The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
 
@@ -336,10 +338,10 @@ void task2() {
   Serial.println("task 2 is running ...");
 }
 
-void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
+void runTask(unsigned long& interval, void (*callback)(), unsigned long& nextRun) {
   if (nextRun < millis()) {
     callback();
-    nextRun = millis() + d;
+    nextRun = millis() + interval;
   }
 }
 
@@ -355,7 +357,7 @@ void loop() {
 }
 ```
 
-Modify the example to use your code from previous section _Implementing Duty Cycle Changing_. Do this using 3 steps:
+Modify the example to use your code from the previous section. Do this using 3 steps:
 
 #### Step 1
 Move global variables, functions, and [preprocessor directives](http://www.cplusplus.com/doc/tutorial/preprocessor/) to the top of the example you are modifying.

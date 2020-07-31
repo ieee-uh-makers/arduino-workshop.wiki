@@ -365,10 +365,10 @@ Modify the example to use your code from the previous section. Do this using 3 s
 Move global variables, functions, and [preprocessor directives](http://www.cplusplus.com/doc/tutorial/preprocessor/) from the previous section to the top of the example.
 
 #### Step 2
-Move the code for turning the led on and off into `task1()`. Do not use [delay()](https://www.arduino.cc/reference/en/language/functions/time/delay/) in `task1()` to control how long the light stays on or off. Instead, use [conditional](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) logic to update `task1Interval` from inside `task1()`. Create a global _bool_ variable `isLightOff` that `task1()` can use to remember changes in the light status and update `task1Interval` correctly.
+Move the code for turning the led on and off into `task1()`. Do not use [delay()](https://www.arduino.cc/reference/en/language/functions/time/delay/) in `task1()` to control how long the light stays on or off. Instead, use [conditional](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) logic to set `task1Interval` equal to `dutyCycleOnPeriod` or `dutyCycleOffPeriod` from inside `task1()`. Create a global _bool_ variable `isLightOff` that `task1()` can use to remember changes in the light status and update `task1Interval` correctly.
 
 #### Step 3
-Move the code for handling the duty cycle changing into `task2()`. Do not use `delay()` in `task2()`.
+Move the code for handling the duty cycle changing into `task2()`. Do not use `delay()` in `task2()`. Set `task2Interval` to 0 and do not change it.
 
 Your implementation of multitasking should be comparable to the code below:
 
@@ -442,7 +442,7 @@ void task1() {
   }
 }
 
-unsigned long task2Delay = 0;
+unsigned long task2Interval = 0;
 unsigned long task2NextRun = 0;
 void task2() {
   if (cp.rightButton()) {
@@ -472,8 +472,8 @@ void setup() {
 }
 
 void loop() {
-  runTask(task1Delay, task1, task1NextRun);
-  runTask(task2Delay, task2, task2NextRun); // runs with no delay. we could have called task2() directly
+  runTask(task1Interval, task1, task1NextRun);
+  runTask(task2Interval, task2, task2NextRun); // runs with no delay. alternatively, we could have called task2() directly
 }
 ```
   </p>

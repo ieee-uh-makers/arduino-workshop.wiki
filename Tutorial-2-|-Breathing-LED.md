@@ -565,7 +565,7 @@ The _parameter of the task_ is the memory address of a variable you want to pass
 
 The _priority of the task_ can be any positive integer greater than 0. [Priority](https://www.freertos.org/RTOS-task-priority.html) is useful because it lets you manage the limitations of your processor. For example, if the processor which the operating system is running on only has one [core](https://en.wikipedia.org/wiki/Multi-core_processor) then the system can only [run](https://www.freertos.org/RTOS-task-states.html) one task at any given time. If two tasks are about to [run](https://www.freertos.org/RTOS-task-states.html) at the same time, the scheduler will prefer to run the task with the highest priority first. You typically want to design your task to call [vTaskDelay()](https://www.freertos.org/a00127.html) to give other tasks a chance to run. Calling `vTaskDelay(0)` is [valid](https://www.freertos.org/FreeRTOS_Support_Forum_Archive/December_2012/freertos_vTaskDelay_0_vs_vTaskDelay_1_6518023.html).
 
-The _task handle_ is data [structure](http://www.cplusplus.com/doc/tutorial/structures/) that holds information about your task. The information is used by the scheduler to know when to run your task. The _task handle_ is of a [typedef](http://www.cplusplus.com/doc/tutorial/other_data_types/) for `struct tskTaskControlBlock*`. You can see how _tskTaskControlBlock_ is defined [here](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21/blob/master/src/tasks.c).
+The _task handle_ is data [structure](http://www.cplusplus.com/doc/tutorial/structures/) that holds information about your task. The information is used by the scheduler to know when to run your task. The _task handle_ is a [typedef](http://www.cplusplus.com/doc/tutorial/other_data_types/) for `struct tskTaskControlBlock*`. You can see how _tskTaskControlBlock_ is defined [here](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21/blob/master/src/tasks.c).
 
 After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the scheduler.
 
@@ -692,7 +692,7 @@ void loop() {
 
 ## Implementing Breathing
 
-Recall from the specification 'when the _left_ button is held down, _Pixel 0_ must have a "breath-in and breath-out" animation'. What the animation looks like is up to you to decide. The _left_ button is near the _3.3V_ pad on the board.
+Recall from the specification 'when the _left_ button is held down, _Pixel 0_ must have a "breath-in and breath-out" animation'. What the animation looks like is up to you to decide. The _left_ button is near the _3.3V_ pad on the board. Also recall "when the _left_ button is released, _Pixel 0_ must turn on and off based on a duty cycle again".
 
 You can use `cp.leftButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of conditional logic is shown in _Implementing Duty Cycle Changing_.
 

@@ -16,7 +16,7 @@ Make a Breathing LED toy using your arduino microcontroller board.
 
 ## 10% Duty Cycle
 
-Create a new sketch and save it as 't2-breathing-led'.
+Create a new sketch and save it as _t2-breathing-led_.
 
 Make the toy blink at 10% duty cycle. This means _Pixel 0_ is on 10% of the time and off 90% of the time.
 

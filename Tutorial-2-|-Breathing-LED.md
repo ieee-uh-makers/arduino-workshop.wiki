@@ -567,7 +567,7 @@ The _priority of the task_ can be any positive integer greater than 0. [Priority
 
 The _task handle_ is data [structure](http://www.cplusplus.com/doc/tutorial/structures/) that holds information about your task. The information is used by the scheduler to know when to run your task. The _task handle_ is of a [typedef](http://www.cplusplus.com/doc/tutorial/other_data_types/) for `struct tskTaskControlBlock*`. You can see how _tskTaskControlBlock_ is defined [here](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21/blob/master/src/tasks.c).
 
-After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the _freertos scheduler_.
+After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the scheduler.
 
 Your implementation should be comparable to the code below:
 

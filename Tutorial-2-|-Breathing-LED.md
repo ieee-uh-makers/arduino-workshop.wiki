@@ -702,7 +702,232 @@ Implement breathing. Your code should be comparable to the code below:
   <p>
 
 ```c++
+#include <FreeRTOS_SAMD21.h>
+#include <Adafruit_CircuitPlayground.h>
 
+Adafruit_CircuitPlayground cp;
+
+float dutyCycle = 0.1; // 10% duty cycle by default
+float dutyCyclePeriod = 2000; // milliseconds
+int dutyCycleOnPeriod = 0; 
+int dutyCycleOffPeriod = 0;
+
+int breatheAnimationPeriod = 3000; // milliseconds. a 'breath in' or 'breath out' animation will take this long
+int breatheTime = 0; // tracks where your animation is at within the period
+int normalBrightness = 20;
+int brightness = 0; // a value between 0 and 255
+int maxBrightness = 127;
+float breathEquationTimeConstant = 0.9; // must be a positive number. you can fine tune the animation with this
+bool isBreathingIn = true;
+
+bool isRightButtonPressedEarlier = false;
+bool isLeftButtonPressedEarlier = false;
+
+void resetRightButton() {
+  isRightButtonPressedEarlier = false;
+}
+
+void resetLeftButton() {
+  isLeftButtonPressedEarlier = false;
+}
+
+void updateDutyCyclePeriods() {
+  dutyCycleOnPeriod = dutyCyclePeriod * dutyCycle;
+  dutyCycleOffPeriod = dutyCyclePeriod * (1 - dutyCycle);
+
+  Serial.print("dutyCycleOnPeriod: ");
+  Serial.println(dutyCycleOnPeriod);
+
+  Serial.print("dutyCycleOffPeriod: ");
+  Serial.println(dutyCycleOffPeriod);
+}
+
+void onRightButtonReleased() {
+  Serial.println("right button released!");
+
+  dutyCycle += 0.4;
+  
+  if (dutyCycle > 1.0) {
+    dutyCycle = 0.1;
+  }
+
+  updateDutyCyclePeriods();
+  resetRightButton();
+}
+
+void onLeftButtonReleased() {
+  Serial.println("left button released!");
+
+  breatheTime = 0;
+  isBreathingIn = true;
+  cp.setBrightness(breathInBrightness(normalBrightness));
+
+  resetLeftButton();
+}
+
+TaskHandle_t task1Handle;
+
+void task1(void* parameter) {
+  Serial.println("task 1 started");
+  
+  for (; ;) {
+    if (cp.leftButton()) {
+      vTaskDelay(0); // let another task run
+      continue; // start the loop from the top again
+    }
+    
+    int pixel = 0; // pixel 0
+    int r = 255;   // red component
+    int g = 0;     // green component
+    int b = 0;     // blue component
+    cp.setPixelColor(pixel, r, g, b);
+  
+    vTaskDelay(dutyCycleOnPeriod);
+
+    pixel = 0;
+    r = 0;
+    g = 0;
+    b = 0;
+    cp.setPixelColor(pixel, r, g, b);
+      
+    vTaskDelay(dutyCycleOffPeriod);
+  }
+}
+
+TaskHandle_t task2Handle;
+
+void task2(void* parameter) { // the parameter is unused
+  Serial.println("task 2 started");
+  
+  for (; ;) {
+    if (cp.rightButton()) {
+      isRightButtonPressedEarlier = true;
+    }
+
+    if ((!cp.rightButton()) && isRightButtonPressedEarlier) {
+      onRightButtonReleased();
+    }
+  }
+}
+
+
+TaskHandle_t task3Handle;
+
+void task3(void* parameter) { // the parameter is unused
+  Serial.println("task 3 started");
+
+  for (; ;) {
+    if (cp.leftButton()) {
+      isLeftButtonPressedEarlier = true;
+    }
+
+    if ((!cp.leftButton()) && isLeftButtonPressedEarlier) {
+      onLeftButtonReleased();
+    }
+  }
+}
+
+// tms is the time in milliseconds
+int breathInBrightness(int tms) {
+  // convert millisconds to seconds.
+  // notice if we do not divide tms by a float, we will get zero.
+  float t = tms / 1000.0; 
+  return ( 1 - exp(-t / breathEquationTimeConstant) ) * maxBrightness;
+}
+
+// tms is the time in milliseconds
+int breathOutBrightness(int tms) {
+  // convert millisconds to seconds.
+  // notice if we do not divide tms by a float, we will get zero.
+  float t = tms / 1000.0; 
+  return exp(-t / breathEquationTimeConstant) * maxBrightness;
+}
+
+TaskHandle_t task4Handle;
+
+void task4(void* parameter) { // the parameter is unused
+  Serial.println("task 4 started");
+
+  for (; ;) {
+    if (cp.leftButton()) {
+      int pixel = 0; // pixel 0
+      int r = 255;   // red component
+      int g = 0;     // green component
+      int b = 0;     // blue component
+      cp.setPixelColor(pixel, r, g, b);
+      
+      int brightness = 0;
+      if (isBreathingIn) {
+        brightness = breathInBrightness(breatheTime);
+      } else {
+        brightness = breathOutBrightness(breatheTime);
+      }
+
+      Serial.print("new brightness: ");
+      Serial.println(brightness);
+      cp.setBrightness(brightness);
+
+      if (breatheTime > breatheAnimationPeriod) {
+        isBreathingIn = !isBreathingIn;
+        breatheTime = 0;
+      }
+
+      int increment = breatheAnimationPeriod / maxBrightness;
+      breatheTime += increment;
+      vTaskDelay(increment);
+    } else {
+      vTaskDelay(0);
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+
+  cp.begin();
+  
+  updateDutyCyclePeriods();
+
+  xTaskCreate(
+    task1,         // Task function
+    "task1",       // Name of task
+    256,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task1Handle); // Task handle to keep track of created task
+    
+  xTaskCreate(
+    task2,         // Task function
+    "task2",       // Name of task
+    256,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task2Handle); // Task handle to keep track of created task
+
+  xTaskCreate(
+    task3,         // Task function
+    "task3",       // Name of task
+    256,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task3Handle); // Task handle to keep track of created task
+
+  xTaskCreate(
+    task4,         // Task function
+    "task4",       // Name of task
+    512,           // Stack size of task.
+    NULL,          // Parameter of the task
+    1,             // Priority of the task
+    &task4Handle); // Task handle to keep track of created task
+
+  vTaskStartScheduler(); // Start the RTOS, this function will never return and will schedule the tasks.
+}
+
+void loop() {
+  // Just put code here that doesn't call delay()
+}
 ```
   </p>
 </details>

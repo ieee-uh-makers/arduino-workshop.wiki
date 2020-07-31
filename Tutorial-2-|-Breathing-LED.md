@@ -35,14 +35,14 @@ void loop() {
   int b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(800); // milliseconds
+  delay(200); // milliseconds
 
   r = 0; // red component
   g = 0; // green component
   b = 0; // blue component
   cp.setPixelColor(pixel, r, g, b);
 
-  delay(1200); // milliseconds
+  delay(1800); // milliseconds
 }
 ```
 

@@ -13,7 +13,7 @@ Make a Breathing LED toy using your arduino microcontroller board.
 * When the _left_ button is held down, _Pixel 0_ must have a "breath-in and breath-out" animation. How the animation is implemented is up to the designer
 * When the _left_ button is released, _Pixel 0_ must turn on and off based on a duty cycle again
 
-## 50% Duty Cycle
+## 40% Duty Cycle
 
 Create a new sketch and save it as 't2-breathing-led'.
 

@@ -6,8 +6,8 @@ Make a Breathing LED toy using your arduino microcontroller board.
 
 * Use _Pixel 0_ of the NeoPixels RGB LED strip integrated in your board
 * _Pixel 0_ must turn on and off based on a [duty cycle](https://en.wikipedia.org/wiki/Duty_cycle)
-* When the _right_ button is pressed and released, the toy should change [duty cycle](https://en.wikipedia.org/wiki/Duty_cycle) options
-* The toy must support 10%, 50%, and 90% duty cycle options
+* When the _right_ button is pressed and released, the toy should change [duty cycles](https://en.wikipedia.org/wiki/Duty_cycle)
+* The toy must support 10%, 50%, and 90% duty cycles
 * The program must use a float variable called `dutyCycle` to track the active duty cycle
 * The `dutyCycle` must hold a range of decimals between 0 - 1.0
 * The total of the on and off periods of the LED or the `dutyCyclePeriod` must equal 2000 milliseconds
@@ -157,6 +157,43 @@ void loop() {
 
 ## Implementing Duty Cycle Changing
 
+Recall from the specifications that "when the _right_ button is pressed and released, the toy should change duty cycles".
+
+You can use `cp.rightButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of how to do this is shown below:
+
+```c++
+#include <Adafruit_CircuitPlayground.h>
+
+Adafruit_CircuitPlayground cp;
+
+bool isRightButtonPressedEarlier = false;
+
+void resetRightButton() {
+  isRightButtonPressedEarlier = false;
+}
+
+void onRightButtonReleased() {
+  Serial.println("right button released!");
+  resetRightButton();
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000); // prevents usb driver crash on startup for this specific board, do not omit this
+  Serial.println("serial ready");
+}
+
+void loop() {
+  if (cp.rightButton()) {
+    isRightButtonPressedEarlier = true;
+  }
+
+  if ((!cp.rightButton()) && isRightButtonPressedEarlier) {
+    onRightButtonReleased();
+  }
+}
+```
+
 Implement duty cycle changing as shown below:
 
 ```c++
@@ -187,6 +224,8 @@ void updateDutyCyclePeriods() {
 }
 
 void onRightButtonReleased() {
+  Serial.println("right button released!");
+
   dutyCycle += 0.4;
   
   if (dutyCycle > 1.0) {
@@ -355,6 +394,8 @@ void updateDutyCycleDelays() {
 }
 
 void onRightButtonReleased() {
+  Serial.println("right button released!");
+
   dutyCycle += 0.4;
   
   if (dutyCycle > 1.0) {
@@ -543,6 +584,8 @@ void updateDutyCycleDelays() {
 }
 
 void onRightButtonReleased() {
+  Serial.println("right button released!");
+
   dutyCycle += 0.4;
   
   if (dutyCycle > 1.0) {

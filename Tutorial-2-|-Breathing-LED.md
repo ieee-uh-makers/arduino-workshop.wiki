@@ -953,4 +953,4 @@ Create a unique animation when the _right_ and _left_ buttons are held down.
 * You implemented true multitasking using the [freertos](https://www.freertos.org/) library
 * You added tasks to the _freertos scheduler_ using [xTaskCreate()](https://www.freertos.org/a00125.html)
 * You started the scheduler using [vTaskStartScheduler()](https://www.freertos.org/a00132.html)
-* You learned to set the LED brightness using `cp.setBrightness()`
+* You configured the LED strip's brightness using `cp.setBrightness()`

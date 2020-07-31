@@ -157,7 +157,7 @@ void loop() {
 
 ## Implementing Duty Cycle Changing
 
-Recall from the specifications that "when the _right_ button is pressed and released, the toy should change duty cycles".
+Recall from the specifications that "when the _right_ button is pressed and released, the toy should change duty cycles". The _right_ button is next to the _GND_ pad on the board.
 
 You can use `cp.rightButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of how to do this is shown below:
 
@@ -280,7 +280,7 @@ void loop() {
   <p>
 </details>
 
-Upload your sketch and test the duty cycle changing feature by clicking _right_ button (next to the _GND_ pad). Is the feature responsive?
+Upload your sketch and test the duty cycle changing feature by clicking _right_ button. Is the feature responsive?
 
 ## Improving Duty Cycle Changing
 
@@ -687,3 +687,9 @@ void loop() {
 ```
   </p>
 </details>
+
+## Implementing Breathing
+
+Recall from the specification 'when the _left_ button is held down, _Pixel 0_ must have a "breath-in and breath-out" animation'. What the animation looks like is up to you to decide. The _left_ button is near the _3.3V_ pad on the board.
+
+You can use `cp.leftButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of conditional logic is shown in the previous _Implementing Duty Cycle_ section.

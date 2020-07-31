@@ -6,7 +6,7 @@ Make a Breathing LED toy using your arduino microcontroller board.
 
 * Use _Pixel 0_ of the NeoPixels RGB LED strip integrated in your board
 * _Pixel 0_ must turn on and off based on a [duty cycle](https://en.wikipedia.org/wiki/Duty_cycle)
-* When the _right_ button is pressed and released, the toy should change [duty cycles](https://en.wikipedia.org/wiki/Duty_cycle)
+* When the _right_ button is pressed and released, the toy should change duty cycles
 * The toy must support 10%, 50%, and 90% duty cycles
 * The program must use a float variable called `dutyCycle` to track the active duty cycle
 * The `dutyCycle` must hold a range of decimals between 0 - 1.0

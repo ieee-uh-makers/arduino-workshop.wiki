@@ -20,6 +20,12 @@ Create a new sketch and save it as 't2-breathing-led'.
 
 Make the toy blink at 10% duty cycle. This means _Pixel 0_ is on 10% of the time and off 90% of the time.
 
+Your code should be comparable to the code below:
+
+<details>
+  <summary>t2-breathing-led.ino</summary>
+  <p>
+
 ```c++
 #include <Adafruit_CircuitPlayground.h>
 
@@ -46,6 +52,10 @@ void loop() {
   delay(1800); // milliseconds
 }
 ```
+  </p>
+</details>
+
+## Define and Use: dutyCycleOnPeriod and dutyCycleOffPeriod
 
 Add these lines above `setup()`:
 
@@ -96,7 +106,7 @@ void loop() {
 
 ## Define and Use dutyCycle
 
-Add above `dutyCycleOnDelay` the lines below:
+Add above `dutyCycleOnPeriod` the lines below:
 
 ```c++
 float dutyCycle = 0.1;

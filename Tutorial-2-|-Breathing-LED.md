@@ -122,7 +122,7 @@ Implement duty cycle changing as shown below:
 
 Adafruit_CircuitPlayground cp;
 
-float dutyCycle = 0.4; // 40% duty cycle by default
+float dutyCycle = 0.1; // 10% duty cycle by default
 int dutyCyclePeriod = 2000;
 int dutyCycleOnDelay = 0; // milliseconds
 int dutyCycleOffDelay = 0; // milliseconds
@@ -290,7 +290,7 @@ Your implementation of multitasking should be comparable to the code below:
 
 Adafruit_CircuitPlayground cp;
 
-float dutyCycle = 0.4; // 40% duty cycle by default
+float dutyCycle = 0.1; // 10% duty cycle by default
 int dutyCyclePeriod = 2000;
 int dutyCycleOnDelay = 0; // milliseconds
 int dutyCycleOffDelay = 0; // milliseconds
@@ -478,7 +478,7 @@ Your implementation should be comparable to the code below:
 
 Adafruit_CircuitPlayground cp;
 
-float dutyCycle = 0.4; // 40% duty cycle by default
+float dutyCycle = 0.1; // 10% duty cycle by default
 float dutyCyclePeriod = 2000;
 int dutyCycleOnDelay = 0; // milliseconds
 int dutyCycleOffDelay = 0; // milliseconds

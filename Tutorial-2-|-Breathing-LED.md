@@ -194,7 +194,13 @@ void loop() {
 }
 ```
 
-Implement duty cycle changing as shown below:
+Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCyclePeriods()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
+
+Adapt the example above to use the code from the previous section in order to implement duty cycle changing. Depending on your skill, your code may not closely resemble the code below:
+
+<details>
+  <summary>t2-breathing-led.ino</summary>
+  <p>
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>
@@ -271,14 +277,14 @@ void loop() {
   }
 }
 ```
+  <p>
+</details>
 
-Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCyclePeriods()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
-
-_Upload_ the sketch and test the duty cycle changing feature by clicking _right_ button (next to the GND pad). Is the feature responsive?
+_Upload_ your sketch and test the duty cycle changing feature by clicking _right_ button (next to the GND pad). Is the feature responsive?
 
 ## Improving Duty Cycle Changing
 
-The duty cycle changing feature is not responsive because you have to hold the button down and wait up to 2 seconds for the lines of code below to process before your program can check the button status:
+If the you uploaded is comparable to the code in the previous section, then duty cycle changing feature is not responsive. This is because you have to hold the _right_ button down and wait up to 2 seconds for the lines of code below to process before your program checks the button's status:
 
 ```c++
 int pixel = 0; // pixel 0

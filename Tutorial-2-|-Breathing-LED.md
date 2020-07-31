@@ -274,7 +274,7 @@ Modify the example to use your code from previous section _Implementing Duty Cyc
 Move global variables, functions, and [preprocessor directives](http://www.cplusplus.com/doc/tutorial/preprocessor/) to the top of the example you are modifying.
 
 #### Step 2
-Move the code for turning the led on and off into `task1()`. Do not use `delay()` to control how long the light stays on or off. Instead, use [conditional](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) logic to update `task1Interval` from inside `task1()`. Create a global variable `bool isLightOff;`{.c++} that `task1()` can use to remember changes in the light status and update `task1Interval` correctly.
+Move the code for turning the led on and off into `task1()`. Do not use `delay()` to control how long the light stays on or off. Instead, use [conditional](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) logic to update `task1Interval` from inside `task1()`. Create a global variable `bool isLightOff;` that `task1()` can use to remember changes in the light status and update `task1Interval` correctly.
 
 #### Step 3
 Move the code for handling the duty cycle changing into `task2()`.

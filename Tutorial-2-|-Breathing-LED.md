@@ -9,7 +9,8 @@ Make a Breathing LED toy using your arduino microcontroller board.
 * When the _right_ button is pressed and released, the toy should change [duty cycle](https://en.wikipedia.org/wiki/Duty_cycle) options
 * The toy must support 10%, 50%, and 90% duty cycle options
 * The program must use a float variable called `dutyCycle` to track the active duty cycle
-* The `dutyCycle` variable must hold a range of decimals between 0 - 1.0
+* The `dutyCycle` must hold a range of decimals between 0 - 1.0
+* The total of the on and off periods of the LED or the `dutyCyclePeriod` must equal 2000 milliseconds
 * When the _left_ button is held down, _Pixel 0_ must have a "breath-in and breath-out" animation. How the animation is implemented is up to the designer
 * When the _left_ button is released, _Pixel 0_ must turn on and off based on a duty cycle again
 
@@ -30,16 +31,16 @@ void setup() {
 
 void loop() {  
   int pixel = 0; // pixel 0
-  int r = 255; // red component
-  int g = 0; // green component
-  int b = 0; // blue component
+  int r = 255;   // red component
+  int g = 0;     // green component
+  int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
   delay(200); // milliseconds
 
-  r = 0; // red component
-  g = 0; // green component
-  b = 0; // blue component
+  r = 0;
+  g = 0;
+  b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
   delay(1800); // milliseconds
@@ -62,16 +63,16 @@ void setup() {
 
 void loop() {  
   int pixel = 0; // pixel 0
-  int r = 255; // red component
-  int g = 0; // green component
-  int b = 0; // blue component
+  int r = 255;   // red component
+  int g = 0;     // green component
+  int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
   delay(dutyCycleOnDelay);
 
-  r = 0; // red component
-  g = 0; // green component
-  b = 0; // blue component
+  r = 0;
+  g = 0;
+  b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
   delay(dutyCycleOffDelay);
@@ -80,7 +81,19 @@ void loop() {
 
 ## Define and Use dutyCycle
 
-Add above `dutyCycleOnDelay` the line `float dutyCycle = 0.1;`. Implement the behavior of the program in the previous section by using `dutyCycle` to calculate `dutyCycleOnDelay` and `dutyCycleOffDelay`.
+Add above `dutyCycleOnDelay` the lines below:
+
+```c++
+float dutyCycle = 0.1;
+int dutyCyclePeriod = 2000; // milliseconds
+```
+
+Implement the behavior of the program in the previous section by using `dutyCycle` and `dutyCyclePeriod` to calculate `dutyCycleOnPeriod` and `dutyCycleOffDelay`.
+
+Your implementation should look like the code below:
+<details>
+  <summary>t2-breathing-led.ino</summary>
+  <p>
 
 ```c++
 #include <Adafruit_CircuitPlayground.h>
@@ -88,8 +101,9 @@ Add above `dutyCycleOnDelay` the line `float dutyCycle = 0.1;`. Implement the be
 Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.1; // 10% duty cycle by default
-int dutyCycleOnDelay = 2000 * dutyCycle; // milliseconds
-int dutyCycleOffDelay = 2000 * (1 - dutyCycle); // milliseconds
+int dutyCyclePeriod = 2000; // milliseconds
+int dutyCycleOnPeriod = dutyCyclePeriod * dutyCycle; 
+int dutyCycleOffPeriod = dutyCyclePeriod * (1 - dutyCycle);
 
 void setup() {
   cp.begin();
@@ -97,21 +111,23 @@ void setup() {
 
 void loop() {
   int pixel = 0; // pixel 0
-  int r = 255; // red component
-  int g = 0; // green component
-  int b = 0; // blue component
+  int r = 255;   // red component
+  int g = 0;     // green component
+  int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
   delay(dutyCycleOnDelay);
 
-  r = 0; // red component
-  g = 0; // green component
-  b = 0; // blue component
+  r = 0;
+  g = 0;
+  b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
   delay(dutyCycleOffDelay);
 }
 ```
+  </p>
+</details>
 
 ## Implementing Duty Cycle Changing
 
@@ -124,8 +140,8 @@ Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.1; // 10% duty cycle by default
 int dutyCyclePeriod = 2000;
-int dutyCycleOnDelay = 0; // milliseconds
-int dutyCycleOffDelay = 0; // milliseconds
+int dutyCycleOnPeriod = 0; // milliseconds
+int dutyCycleOffPeriod = 0; // milliseconds
 
 bool isRightButtonPressedEarlier = false;
 
@@ -133,15 +149,15 @@ void resetRightButton() {
   isRightButtonPressedEarlier = false;
 }
 
-void updateDutyCycleDelays() {
-  dutyCycleOnDelay = dutyCyclePeriod * dutyCycle; // milliseconds
-  dutyCycleOffDelay = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
+void updateDutyCyclePeriods() {
+  dutyCycleOnPeriod = dutyCyclePeriod * dutyCycle; // milliseconds
+  dutyCycleOffPeriod = dutyCyclePeriod * (1 - dutyCycle); // milliseconds
 
-  Serial.print("dutyCycleOnDelay: ");
-  Serial.println(dutyCycleOnDelay);
+  Serial.print("dutyCycleOnPeriod: ");
+  Serial.println(dutyCycleOnPeriod);
 
-  Serial.print("dutyCycleOffDelay: ");
-  Serial.println(dutyCycleOffDelay);
+  Serial.print("dutyCycleOffPeriod: ");
+  Serial.println(dutyCycleOffPeriod);
 }
 
 void onRightButtonReleased() {
@@ -151,7 +167,7 @@ void onRightButtonReleased() {
     dutyCycle = 0.1;
   }
 
-  updateDutyCycleDelays();
+  updateDutyCyclePeriods();
   resetRightButton();
 }
 
@@ -162,21 +178,21 @@ void setup() {
 
   cp.begin();
 
-  updateDutyCycleDelays();
+  updateDutyCyclePeriods();
 }
 
 void loop() {
   int pixel = 0; // pixel 0
-  int r = 255; // red component
-  int g = 0; // green component
-  int b = 0; // blue component
+  int r = 255;   // red component
+  int g = 0;     // green component
+  int b = 0;     // blue component
   cp.setPixelColor(pixel, r, g, b);
 
   delay(dutyCycleOnDelay);
 
-  r = 0; // red component
-  g = 0; // green component
-  b = 0; // blue component
+  r = 0;
+  g = 0;
+  b = 0;
   cp.setPixelColor(pixel, r, g, b);
 
   delay(dutyCycleOffDelay);

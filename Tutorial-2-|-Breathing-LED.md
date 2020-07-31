@@ -524,16 +524,16 @@ void setup() {
   Serial.println("serial ready");
 
   xTaskCreate(
-    task1,         // Task function
-    "task1",       // Name of task
-    256,           // Stack size of the task.
+    task1,         // Memory address of the task function . Alternatively, we could have passed &task1
+    "task1",       // Name of the task
+    256,           // Stack size of the task
     NULL,          // Parameter of the task
     1,             // Priority of the task
     &task1Handle); // Task handle to keep track of created task
 
   xTaskCreate(
-    task2,         // Task function
-    "task2",       // Name of task
+    task2,         // Memory address of the task function. Alternatively, we could have passed &task2
+    "task2",       // Name of the task
     256,           // Stack size of the task
     NULL,          // Parameter of the task
     1,             // Priority of the task
@@ -555,7 +555,13 @@ Look at the structure of `task1()`. A _freertos_ task must have an _infinite loo
 
 Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the _freertos scheduler_. In this example above, `xTaskCreate` is ran with a [task priority](https://www.freertos.org/RTOS-task-priority.html) of 1 which is just above the minimum of zero.
 
+The _memory address of the task function_ is the address of the function implementing your task. If your function is `task1()`, then passing `task1` or `&task1` will provide the memory address by [c/c++ design](https://stackoverflow.com/questions/39806309/c-function-name-or-function-pointer).
+
+The _name of the task_ can be any value and is only used for debugging.
+
 The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html) to see if the stack is running out of free bytes to allocate space for sub-function calls and local variables. A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register). If you were to set a stack size of 20000, your program would upload but fail to run. The board will indicate this failure by blinking the integrated LED `D13`. An example of how to print debugging information to fine tune the stack size can be found [here](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21/blob/master/examples/Basic_RTOS_Example/Basic_RTOS_Example.ino).
+
+The _priority of the task_
 
 After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the _freertos scheduler_.
 

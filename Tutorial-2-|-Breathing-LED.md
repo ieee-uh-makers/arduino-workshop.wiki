@@ -390,7 +390,7 @@ void loop() {
 
 The first implementation has two problems. First, you are not able to use a `delay()` in your tasks or you will cause the program to stop executing any code until `delay()` is completed. This breaks your multitasking implementation. Second, `millis()` loops back to zero after about 40 days. This is because the function returns an `unsigned long` result which has a finite amount of bits to represent time.
 
-Implement [true multitasking](https://www.freertos.org/implementation/a00004.html) using the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system). Tasks are under the control of an operating system. Since _freertos_ is a multitasking operating system, it is responsible for running multiple tasks over a period of time.
+Implement [true multitasking](https://www.freertos.org/implementation/a00004.html) using the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. The _rtos_ in _freertos_ stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system). Tasks are under the control of an operating system. Since _freertos_ is a multitasking operating system, it is responsible for running multiple tasks over a period of time.
 
 The library needs to be installed in the Arduino IDE. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_. The library is a port of the [freertos](https://www.freertos.org/) project. You should use the project's documentation located [here](https://www.freertos.org/a00106.html) to understand the features of the library.
 

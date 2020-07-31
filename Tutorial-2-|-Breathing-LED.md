@@ -305,7 +305,7 @@ cp.setPixelColor(pixel, r, g, b);
 delay(dutyCycleOffPeriod); // you have to hold the button down up to 2 seconds to get to this point!
 ```
 
-You have to hold the _right_ button down and wait up to 2 seconds for those lines to process before `cp.rightButton()` get the button status.
+You have to hold the _right_ button down and wait up to 2 seconds for those lines to process before `cp.rightButton()` can get the button status.
 
 The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
 

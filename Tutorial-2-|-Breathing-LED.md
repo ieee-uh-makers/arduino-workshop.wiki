@@ -592,7 +592,7 @@ void resetRightButton() {
   isRightButtonPressedEarlier = false;
 }
 
-void updateDutyCycleDelays() {
+void updateDutyCyclePeriods() {
   dutyCycleOnPeriod = dutyCyclePeriod * dutyCycle;
   dutyCycleOffPeriod = dutyCyclePeriod * (1 - dutyCycle);
 

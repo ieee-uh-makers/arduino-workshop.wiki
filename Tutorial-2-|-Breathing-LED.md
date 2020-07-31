@@ -692,4 +692,4 @@ void loop() {
 
 Recall from the specification 'when the _left_ button is held down, _Pixel 0_ must have a "breath-in and breath-out" animation'. What the animation looks like is up to you to decide. The _left_ button is near the _3.3V_ pad on the board.
 
-You can use `cp.leftButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of conditional logic is shown in the previous _Implementing Duty Cycle_ section.
+You can use `cp.leftButton()` to detect the right button's status. The function returns `true` if the button is pressed and returns `false` if the button is not pressed. You'll need to use [conditional logic](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) to determine the instant the button is released. An example of conditional logic is shown in _Implementing Duty Cycle Changing_.

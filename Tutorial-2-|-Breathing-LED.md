@@ -307,7 +307,7 @@ delay(dutyCycleOffPeriod); // you have to hold the button down up to 2 seconds t
 
 You have to hold the _right_ button down and wait up to 2 seconds for the lines of code above to process before `cp.rightButton()` can get the button status.
 
-The responsiveness can be improved by introducing the idea of [multitasking] where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
+The responsiveness can be improved by introducing the idea of [multitasking](https://en.wikipedia.org/wiki/Computer_multitasking) where many [tasks](https://en.wikipedia.org/wiki/Task_(computing)) or units of work are occurring over a period of time. You need to implement _multitasking_. We will cover two implementations of _multitasking_.
 
 ### First implementation
 

@@ -223,15 +223,15 @@ The responsiveness can be improved by introducing the idea of [multitasking] whe
 Use the function below to create your first implementation of multitasking:
 
 ```c++
-void runTask(unsigned long& d, void (*callback)(), unsigned long& nextRun) {
+void runTask(unsigned long& interval, void (*callback)(), unsigned long& nextRun) {
   if (nextRun < millis()) {
     callback();
-    nextRun = millis() + d;
+    nextRun = millis() + interval;
   }
 }
 ```
 
-The `d` variable is how long the program should wait before calling the `callback` function. The `callback` variable is your task. The `nextRun` variable is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
+The `interval` is how long the program should wait before calling the `callback` function. The `callback` is the name of your task function. The `nextRun` is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
 
 An example of how to use `runTask()` is shown below:
 
@@ -268,11 +268,18 @@ void loop() {
 }
 ```
 
-Create a `void task1()` function and move the code for turning the led on and off periodically into it. Create a global variable `isLightOff` to track if the light is on or off so you can update the delay for `task1()` correctly.
+Modify the example to use your code from previous section _Implementing Duty Cycle Changing_. Do this using 3 steps:
 
-Create a `void task2()` function and moving the code for handling the duty cycle changing feature into it.
+#### Step 1
+Move global variables, functions, and [preprocessor directives](http://www.cplusplus.com/doc/tutorial/preprocessor/) to the top of the example you are modifying.
 
-Your implementation should be comparable to the code below:
+#### Step 2
+Move the code for turning the led on and off into `task1()`. Do not use `delay()` to control how long the light stays on or off. Instead, use [conditional](https://en.wikipedia.org/wiki/Conditional_(computer_programming)) logic to update `task1Interval` from inside `task1()`. Create a global variable `bool isLightOff;`{.c++} that `task1()` can use to remember changes in the light status and update `task1Interval` correctly.
+
+#### Step 3
+Move the code for handling the duty cycle changing into `task2()`.
+
+Your implementation of multitasking should be comparable to the code below:
 
 <details>
   <summary>t2-breathing-led.ino using the first implementation of multitasking</summary>
@@ -284,7 +291,7 @@ Your implementation should be comparable to the code below:
 Adafruit_CircuitPlayground cp;
 
 float dutyCycle = 0.4; // 40% duty cycle by default
-float dutyCyclePeriod = 2000;
+int dutyCyclePeriod = 2000;
 int dutyCycleOnDelay = 0; // milliseconds
 int dutyCycleOffDelay = 0; // milliseconds
 
@@ -318,7 +325,7 @@ void onRightButtonReleased() {
 
 bool isLightOff = true;
 
-unsigned long task1Delay = 0;
+unsigned long task1Interval = 0;
 unsigned long task1NextRun = 0;
 void task1() {
   isLightOff = !isLightOff;
@@ -330,7 +337,7 @@ void task1() {
     int b = 0; // blue component
     cp.setPixelColor(pixel, r, g, b);
     
-    task1Delay = dutyCycleOnDelay;
+    task1Interval = dutyCycleOnDelay;
   } else {
     int pixel = 0; // pixel 0
     int r = 0; // red component
@@ -338,7 +345,7 @@ void task1() {
     int b = 0; // blue component
     cp.setPixelColor(pixel, r, g, b);
     
-    task1Delay = dutyCycleOffDelay;
+    task1Interval = dutyCycleOffDelay;
   }
 }
 
@@ -373,7 +380,7 @@ void setup() {
 
 void loop() {
   runTask(task1Delay, task1, task1NextRun);
-  runTask(task2Delay, task2, task2NextRun); // always runs with no delay. we could have called task2() directly
+  runTask(task2Delay, task2, task2NextRun); // runs with no delay. we could have called task2() directly
 }
 ```
   </p>
@@ -453,7 +460,7 @@ In this implementation, we don't have to worry about maintaining a variable like
 
 Look at the structure of `task1()`. A _freertos_ task must have an _infinite loop_ that never returns. If the function returns, the next time _freertos_ runs the task the program will crash. In `task1()` we implement this using `for (; ;)`. Alternatively, we could have used `while (1)`. If you need the task to run some code once, put it before the infinite loop.
 
-Use `xTaskCreate()` to add a task to the _freertos scheduler_. The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register). After you added your tasks, call [vTaskStartScheduler()] to start the _freertos scheduler_.
+Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the _freertos scheduler_. The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register). After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the _freertos scheduler_.
 
 Your implementation should be comparable to the code below:
 

@@ -145,10 +145,10 @@ void updateDutyCycleDelays() {
 }
 
 void onRightButtonReleased() {
-  dutyCycle += 0.25;
+  dutyCycle += 0.4;
   
   if (dutyCycle > 1.0) {
-    dutyCycle = 0.40;
+    dutyCycle = 0.1;
   }
 
   updateDutyCycleDelays();
@@ -313,10 +313,10 @@ void updateDutyCycleDelays() {
 }
 
 void onRightButtonReleased() {
-  dutyCycle += 0.25;
+  dutyCycle += 0.4;
   
   if (dutyCycle > 1.0) {
-    dutyCycle = 0.40;
+    dutyCycle = 0.1;
   }
 
   updateDutyCycleDelays();
@@ -501,10 +501,10 @@ void updateDutyCycleDelays() {
 }
 
 void onRightButtonReleased() {
-  dutyCycle += 0.25;
+  dutyCycle += 0.4;
   
   if (dutyCycle > 1.0) {
-    dutyCycle = 0.40;
+    dutyCycle = 0.1;
   }
 
   updateDutyCycleDelays();

@@ -551,9 +551,9 @@ void loop() {
 
 In this implementation, we don't have to worry about maintaining a variable like `task1NextRun` because the [freertos scheduler](https://www.freertos.org/implementation/a00005.html) handles this behind the scenes. We also get to implement a pause in our task that doesn't impact other tasks by calling [vTaskDelay()](https://www.freertos.org/a00127.html).
 
-Look at the structure of `task1()`. A _freertos_ task must have an _infinite loop_ that never returns. If the function returns, the next time _freertos_ runs the task the program will crash. In `task1()` we implement an infinite loop using `for (; ;)`. Alternatively, we could have used `while (1)`. If you need the task to run some code once, put it before the infinite loop.
+Look at the structure of `task1()`. A _freertos_ task must have an _infinite loop_ that never returns. If the function returns, the next time the _freertos scheduler_ runs the task the program will crash. In `task1()` we implement an infinite loop using `for (; ;)`. Alternatively, we could have used `while (1)`. If you need the task to run some code once, put it before the infinite loop.
 
-Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the _freertos scheduler_. In this example above, `xTaskCreate` is ran with a [task priority](https://www.freertos.org/RTOS-task-priority.html) of 1 which is just above the minimum of zero.
+Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the scheduler. In this example above, `xTaskCreate` is ran with a [task priority](https://www.freertos.org/RTOS-task-priority.html) of 1 which is just above the minimum of zero.
 
 The _memory address of the task function_ is the memory address of the function implementing your task. If your function is `task1()`, then passing `task1` or `&task1` will provide the memory address by [c/c++ design](https://stackoverflow.com/questions/39806309/c-function-name-or-function-pointer).
 

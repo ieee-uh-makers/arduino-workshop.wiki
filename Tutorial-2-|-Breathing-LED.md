@@ -55,7 +55,7 @@ void loop() {
   </p>
 </details>
 
-## Define and Use: dutyCycleOnPeriod and dutyCycleOffPeriod
+## Defining and Using: dutyCycleOnPeriod and dutyCycleOffPeriod
 
 Add these lines above `setup()`:
 
@@ -104,7 +104,7 @@ void loop() {
   </p>
 </details>
 
-## Define and Use dutyCycle
+## Defining and Using dutyCycle
 
 Add above `dutyCycleOnPeriod` the lines below:
 

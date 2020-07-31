@@ -155,7 +155,7 @@ void loop() {
   </p>
 </details>
 
-## Implement Duty Cycle Changing
+## Implementing Duty Cycle Changing
 
 Recall from the specifications that "when the _right_ button is pressed and released, the toy should change duty cycles".
 
@@ -196,7 +196,7 @@ void loop() {
 
 Notice the [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial/) object in `updateDutyCyclePeriods()`. The _Serial_ object is a global variable accessible in every Arduino sketch. You want to use the _Serial_ object to see the updated duty cycle delays after the right button is released. The _Serial_ object uses [print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to send this info to the _Serial Monitor_ which can be found in _Tools > Serial Monitor_.
 
-Modify the example to use your code from the previous section in order to implement _duty cycle changing_. Depending on your skill, your code may not closely resemble the code below:
+Modify the example to use your code from the previous section in order to implement duty cycle changing. Depending on your skill, your code may not closely resemble the code below:
 
 <details>
   <summary>t2-breathing-led.ino</summary>

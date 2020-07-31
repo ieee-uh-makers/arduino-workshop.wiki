@@ -113,9 +113,10 @@ float dutyCycle = 0.1;
 int dutyCyclePeriod = 2000; // milliseconds
 ```
 
-Implement the behavior of the program in the previous section by using `dutyCycle` and `dutyCyclePeriod` to calculate `dutyCycleOnPeriod` and `dutyCycleOffDelay`.
+Calculate `dutyCycleOnPeriod` and `dutyCycleOffDelay` using `dutyCycle` and `dutyCyclePeriod`.
 
-Your implementation should be comparable to the code below:
+Your code should be comparable to the code below:
+
 <details>
   <summary>t2-breathing-led.ino</summary>
   <p>

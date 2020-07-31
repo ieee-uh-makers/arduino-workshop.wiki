@@ -390,7 +390,7 @@ void loop() {
 
 The first implementation has two problems. First, you are not able to use a `delay()` in your tasks or you will cause the program to stop executing any code until `delay()` is completed. This breaks your multitasking implementation. Second, `millis()` loops back to zero after about 40 days. This is because the function returns an `unsigned long` result which has a finite amount of bits to represent time.
 
-Implement multitasking using the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system).
+Implement [true multitasking](https://www.freertos.org/implementation/a00004.html) using the [freertos](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21) library for Circuit Playground Express. The _rtos_ in the library name stands for [Real Time Operating System](https://en.wikipedia.org/wiki/Operating_system). Tasks are under the control of an operating system. Since _freertos_ is a multitasking operating system, it is responsible for running multiple tasks over a period of time.
 
 The library needs to be installed in the Arduino IDE. To do this, click _Tools > Library Manager_. Then search for and install _FreeRTOS_SAMD21_. The library is a port of the [freertos](https://www.freertos.org/) project. You should use the project's documentation located [here](https://www.freertos.org/a00106.html) to understand the features of the library.
 
@@ -441,7 +441,7 @@ void setup() {
   xTaskCreate(
     task2,         // Task function
     "task2",       // Name of task
-    256,           // Stack size of the task.
+    256,           // Stack size of the task
     NULL,          // Parameter of the task
     1,             // Priority of the task
     &task2Handle); // Task handle to keep track of created task
@@ -456,11 +456,15 @@ void loop() {
 }
 ```
 
-In this implementation, we don't have to worry about maintaining a variable like `task1NextRun` because the _freertos scheduler_ handles this behind the scenes. We also get to implement a pause in our task that doesn't impact other tasks by calling [vTaskDelay()](https://www.freertos.org/a00127.html).
+In this implementation, we don't have to worry about maintaining a variable like `task1NextRun` because the [freertos scheduler](https://www.freertos.org/implementation/a00005.html) handles this behind the scenes. We also get to implement a pause in our task that doesn't impact other tasks by calling [vTaskDelay()](https://www.freertos.org/a00127.html).
 
-Look at the structure of `task1()`. A _freertos_ task must have an _infinite loop_ that never returns. If the function returns, the next time _freertos_ runs the task the program will crash. In `task1()` we implement this using `for (; ;)`. Alternatively, we could have used `while (1)`. If you need the task to run some code once, put it before the infinite loop.
+Look at the structure of `task1()`. A _freertos_ task must have an _infinite loop_ that never returns. If the function returns, the next time _freertos_ runs the task the program will crash. In `task1()` we implement this using `for (; ;)`. Alternatively, we could have used `while (1)`. If you need the task to run some code once, put it before the _infinite loop_.
 
-Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the _freertos scheduler_. The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html). A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register). After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the _freertos scheduler_.
+Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the _freertos scheduler_. In this example above, `xTaskCreate` is ran with a [task priority](https://www.freertos.org/RTOS-task-priority.html) of 1 which is just above the minimum of zero.
+
+The _stack size of the task_ is a value you'll want to fine tune. Use [uxTaskGetStackHighWaterMark()](https://www.freertos.org/uxTaskGetStackHighWaterMark.html) to see if the stack is running out of free bytes to allocate space for sub-function calls and local variables. A stack size of 256 results in a task allocating 8192 bytes for the stack or _256 * 32 bits_ where _32 bits_ the width of the [processor register](https://en.wikipedia.org/wiki/Processor_register). If you were to set a stack size of 20000, your program would upload but fail to run. The board will indicate this failure by blinking the integrated LED `D13`. An example of how to print debugging information to fine tune the stack size can be found [here](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21/blob/master/examples/Basic_RTOS_Example/Basic_RTOS_Example.ino).
+
+After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the _freertos scheduler_.
 
 Your implementation should be comparable to the code below:
 

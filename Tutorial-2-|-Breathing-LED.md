@@ -828,6 +828,7 @@ void task3(void* parameter) { // the parameter is unused
 }
 
 // tms is the time in milliseconds
+// returns a value between 0 and maxBrightness
 int breathInBrightness(int tms) {
   // convert millisconds to seconds.
   // notice if we do not divide tms by a float, we will get zero.
@@ -836,6 +837,7 @@ int breathInBrightness(int tms) {
 }
 
 // tms is the time in milliseconds
+// returns a value between 0 and maxBrightness
 int breathOutBrightness(int tms) {
   // convert millisconds to seconds.
   // notice if we do not divide tms by a float, we will get zero.

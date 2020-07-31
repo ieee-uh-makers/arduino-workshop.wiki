@@ -565,6 +565,8 @@ The _parameter of the task_ is the memory address of a variable you want to pass
 
 The _priority of the task_ can be any positive integer greater than 0. If the processor which the operating system is running on only has one [core](https://en.wikipedia.org/wiki/Multi-core_processor) then the system can only [run](https://www.freertos.org/RTOS-task-states.html) one task at any given time. If two tasks are about to [run](https://www.freertos.org/RTOS-task-states.html) at the same time, the scheduler will run the task with the highest [priority](https://www.freertos.org/RTOS-task-priority.html) first. You typically want to design your task to call [vTaskDelay()](https://www.freertos.org/a00127.html) to give other tasks a chance to run. Calling `vTaskDelay(0)` is [valid](https://www.freertos.org/FreeRTOS_Support_Forum_Archive/December_2012/freertos_vTaskDelay_0_vs_vTaskDelay_1_6518023.html).
 
+The _task handle_ is data [structure](http://www.cplusplus.com/doc/tutorial/structures/) that holds information about your task for the scheduler. The _task handle_ is of a [typedef](http://www.cplusplus.com/doc/tutorial/other_data_types/) for `struct tskTaskControlBlock*`. You can see how _tskTaskControlBlock_ is defined [here](https://github.com/BriscoeTech/Arduino-FreeRTOS-SAMD21/blob/master/src/tasks.c).
+
 After you added your tasks, call [vTaskStartScheduler()](https://www.freertos.org/a00132.html) to start the _freertos scheduler_.
 
 Your implementation should be comparable to the code below:

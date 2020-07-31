@@ -322,7 +322,7 @@ void runTask(unsigned long& interval, void (*callback)(), unsigned long& nextRun
 }
 ```
 
-The `interval` is how long the program should wait before calling the `callback` function again. The `callback` is the name of your task function. The `nextRun` is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
+The function above takes three parameters called `interval`, `callback`, and `nextRun`. The `interval` is how long the program should wait before calling the `callback` function again. The `callback` is the name of a function running a task. The `nextRun` is the next time in milliseconds your `callback` function be ran again. The function [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) returns the number of milliseconds that passed since the microcontroller powered on.
 
 An example of how to use `runTask()` is shown below:
 

@@ -947,9 +947,12 @@ Create a unique animation when the _right_ and _left_ buttons are held down.
 ## Summary
 
 * You configured an LED's color using `cp.setPixelColor()`
+* You [duty cycled](https://en.wikipedia.org/wiki/Duty_cycle) the power to an LED
 * You read the status of a button using `cp.rightButton()` and `cp.leftButton()`
+* You used `Serial.print` and `Serial.println` to print debug information to the Arduino IDE _Serial Monitor_.
 * You learned calling [delay()](https://www.arduino.cc/reference/en/language/functions/time/delay/) in one feature can adversely affect other features your program is suppose to service at all times
 * You implemented basic multitasking using [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/), a function for reading how many milliseconds that passed since your board powered on
+* You used [function pointers](https://www.geeksforgeeks.org/function-pointer-in-c/) in order to pass a functions or _callbacks_ as a parameters to other code
 * You implemented true multitasking using the [freertos](https://www.freertos.org/) library
 * You added tasks to the _freertos scheduler_ using [xTaskCreate()](https://www.freertos.org/a00125.html)
 * You started the scheduler using [vTaskStartScheduler()](https://www.freertos.org/a00132.html)

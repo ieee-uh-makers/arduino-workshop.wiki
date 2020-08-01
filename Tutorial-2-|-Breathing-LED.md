@@ -284,7 +284,7 @@ Upload your sketch and test the duty cycle changing feature by clicking _right_ 
 
 ## Improving Duty Cycle Changing
 
-If the you uploaded is comparable to the code in the previous section, then your duty cycle changing feature is not responsive.
+If the code you uploaded is comparable to the code in the previous section, then your duty cycle changing feature is not responsive.
 
 To help explain why, locate the lines of code below: 
 

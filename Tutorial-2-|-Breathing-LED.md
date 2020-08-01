@@ -955,6 +955,6 @@ Create a unique animation when the _right_ and _left_ buttons are held down.
 * You used [function pointers](https://www.geeksforgeeks.org/function-pointer-in-c/) to run [callback functions](https://en.wikipedia.org/wiki/Callback_(computer_programming)) that were passed as parameters to your code
 * You implemented true multitasking using the [freertos](https://www.freertos.org/) library
 * You added tasks to the _freertos scheduler_ using [xTaskCreate()](https://www.freertos.org/a00125.html)
-* You paused your task using [vTaskDelay](https://m.freertos.org/a00127.html) to let other tasks run
+* You paused your task using [vTaskDelay()](https://m.freertos.org/a00127.html) to let other tasks run
 * You started the scheduler using [vTaskStartScheduler()](https://www.freertos.org/a00132.html)
 * You configured the LED strip's brightness using `cp.setBrightness()`

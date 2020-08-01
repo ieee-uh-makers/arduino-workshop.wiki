@@ -555,7 +555,7 @@ Look at the structure of `task1()`. You typically [implement](https://www.freert
 
 Use [xTaskCreate()](https://www.freertos.org/a00125.html) to add a task to the scheduler. In this example above, `xTaskCreate` is ran with a [task priority](https://www.freertos.org/RTOS-task-priority.html) of 1 which is just above the minimum of zero.
 
-The _memory address of the task function_ is the memory address of the function you are using to implement your task. If your function is `task1()`, then passing `task1` or `&task1` will provide a [valid](https://stackoverflow.com/questions/39806309/c-function-name-or-function-pointer) memory address.
+The _memory address of the task function_ is the memory address of the function you are using to implement your task. If your function is `task1()`, then passing `task1` or `&task1` will provide a [valid](https://stackoverflow.com/questions/6293403/in-c-what-is-the-difference-between-function-and-function-when-passed-as-a) memory address.
 
 The _name of the task_ can be any value and is only used for debugging.
 

@@ -150,7 +150,7 @@ void loop() {
 }
 ```
 
-You move line `Adafruit_CircuitPlayground cp` line into the [global scope](https://en.wikipedia.org/wiki/Scope_(computer_science)#Global_scope) of the sketch. You want the `cp` object to persist even after setup() and loop() is ran.
+You move line `Adafruit_CircuitPlayground cp` line into the [global scope](https://en.wikipedia.org/wiki/Scope_(computer_science)#Global_scope) of the sketch in order for the `cp` object to persist even after setup() and loop() is ran.
 
 You move `cp.begin()` to `setup()` so that way the library is initialized just once.
 

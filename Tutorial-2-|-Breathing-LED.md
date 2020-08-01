@@ -949,7 +949,7 @@ Create a unique animation when the _right_ and _left_ buttons are held down.
 * You configured an LED's color using `cp.setPixelColor()`
 * You [duty cycled](https://en.wikipedia.org/wiki/Duty_cycle) the current to an LED
 * You read the status of a button using `cp.rightButton()` and `cp.leftButton()`
-* You used `Serial.print` and `Serial.println` to print debug information to the Arduino IDE _Serial Monitor_.
+* You used [Serial.print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print/) and [Serial.println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println/) to print debug information to the Arduino IDE _Serial Monitor_.
 * You learned calling [delay()](https://www.arduino.cc/reference/en/language/functions/time/delay/) in one feature can adversely affect other features your program is suppose to service at all times
 * You implemented basic multitasking using [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) as a clock
 * You used [function pointers](https://www.geeksforgeeks.org/function-pointer-in-c/) to run [callback functions](https://en.wikipedia.org/wiki/Callback_(computer_programming)) that were passed as parameters to your code

@@ -1,0 +1,3 @@
+In a future tutorial, you will develop for a more powerful [ESP32 microcontroller](). An example of one on the market is [here](https://www.amazon.com/HiLetgo-ESP-WROOM-32-Development-Microcontroller-Integrated/dp/B0718T232Z/). The microcontroller use an [ESP32 microprocessor](https://en.wikipedia.org/wiki/ESP32) from [ExpressIf](https://www.espressif.com/). The ESP32 microprocessor runs at 160 MHz and has 520 KiB of RAM. In comparison, the Circuit Playground Express [microcontroller](https://www.microchip.com/wwwproducts/en/ATsamd21g18) runs at 48 MHz and has 32 KiB of RAM.
+
+The Adafruit [Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground) does not w

@@ -19,7 +19,7 @@ Your microprocessor runs at 48 MHz.
 ```c++
 
 ```
-## Method 2
+## Method 2: FastLED Library
 
 The _FastLED_ library works on many microcontroller boards and brands of RGB LED strips, including the [Adafruit NeoPixels](https://www.adafruit.com/category/168) LED strip.
 

@@ -6,7 +6,7 @@ The Adafruit [Circuit Playground Library](https://github.com/adafruit/Adafruit_C
 
 Recall in from _Tutorial 1_ your LED strip is integrated with your microcontroller board. According to this [pinout diagram](https://learn.adafruit.com/assets/47156), your Arduino IDE refers to the conductor connecting the LED strip to the microcontroller as  _pin 8_. This means you could could pass the pin number as the first parameter [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) in order to send a high or low signal through the conductor. Notice in the pinout diagram that the conductor for _pin 8_ does not expose a metal pad for you to connect to.
 
-You want to be prepared to work with a more powerful microcontroller that does not have hardware like LEDs and sensors built into the board. In this tutorial, pretend:
+You want to be prepared to work with a more powerful microcontroller that does not have LEDs and sensors built into the board. In this tutorial, pretend:
 
 * the LED strip is a separate part not integrated in the microcontroller board
 * the conductor for _pin 8_ exposes a metal pad, and

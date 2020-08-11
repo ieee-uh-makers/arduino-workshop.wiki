@@ -26,7 +26,7 @@ The article explains three kinds of clock signals including the self-clocking si
 
 > All serial data protocols require a clock to reassemble the received data.  This clock may be an explicit clock signal such as the SCK line on an SPI device, or the clock may be an implicit, pre-agreed clock such as the baud rate settings on a UART device (with the START and STOP bits serving to synchronize the data to the pre-agreed clock), or the clock may be built into the serial data stream.  The WS2812B uses a form of this 3rd method, whereby every bit consists of a '1' followed by a '0', and the bit value is determined solely by whether the '1' interval is longer or shorter than the '0' interval.
 
-According to the article, the WS2812B defines each bit as:
+According to the article, the WS2812B defines the bits as:
 
 * 0 bit: 0.40us HI, 0.85us LO
 * 1 bit: 0.80us HI, 0.45us LO

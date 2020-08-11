@@ -1,12 +1,16 @@
-# Bit Banging
+# Implementing a Basic Serial Protocol to Control LEDs
 
 In a future tutorial, you will develop for a more powerful [ESP32 microcontroller](https://en.wikipedia.org/wiki/ESP32) designed by [EspressIf](https://www.espressif.com/). Many companies sell boards based on this microcontroller. An example of a board on the market is [here](https://www.amazon.com/HiLetgo-ESP-WROOM-32-Development-Microcontroller-Integrated/dp/B0718T232Z/). The ESP32 microcontroller runs at 160 MHz and has 520 KiB of RAM. In comparison, the Circuit Playground Express [microcontroller](https://www.microchip.com/wwwproducts/en/ATsamd21g18) runs at 48 MHz and has 32 KiB of RAM.
 
-The Adafruit [Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground) you've been using only works on Circuit Playground Express boards. Rewrite the _Making a Blinky_ project in _Tutorial One_ so that you can control the LEDs without using the circuit playground library. You will control the LEDs by first using bit manipulation and then using the _FastLED_ library.
+The Adafruit [Circuit Playground Library](https://github.com/adafruit/Adafruit_CircuitPlayground) you've been using only works on Circuit Playground Express boards. Rewrite the _Making a Blinky_ project in _Tutorial One_ so that you can control the LEDs without using the Circuit Playground Library. You will control the LEDs using two methods. The first method is by _Implementing a Basic serial Protocol_ and the second method is by _Using the _FastLED_ Library_ which implements the protocol for you.
 
-Recall in from _Tutorial 1_ your LED strip is integrated with your microcontroller board. According to this [pinout diagram](https://learn.adafruit.com/assets/47156), your Arduino IDE refers to the conductor connecting the LED strip to the microcontroller as  _pin 8_. Your microcontroller board is not designed to expose this conductor for you.
+Recall in from _Tutorial 1_ your LED strip is integrated with your microcontroller board. According to this [pinout diagram](https://learn.adafruit.com/assets/47156), your Arduino IDE refers to the conductor connecting the LED strip to the microcontroller as  _pin 8_. This means you could could pass the pin number as the first parameter [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) in order to send a high or low signal through the conductor. Notice in the pinout diagram that the conductor for _pin 8_ does not expose a metal pad for you to connect to.
 
-In this tutorial, pretend the LED strip is not integrated in the microcontroller board and is hooked to an easily exposed conductor your Arduino IDE refers to as _pin 8_.
+You want to be prepared to work with a more powerful microcontroller that does not have hardware like LEDs and sensors built into the board. In this tutorial, pretend:
+
+* the LED strip is a separate part not integrated in the microcontroller board
+* the conductor for _pin 8_ exposes a metal pad, and
+* you connected the LED strip to _pin 8_
 
 ## Method 1: Bit Manipulation
 

@@ -39,25 +39,48 @@ Notice the timing of your code requires nanosecond precision in order to accurat
 
 You can achieve nanosecond resolution by taking advantage that your microprocessor's clock runs at 48 MHz and that [instructions](https://en.wikipedia.org/wiki/Machine_code#Instruction_set) for the processor can take a one or more clock cycles. The number of clock cycles used per instruction varies by [microarchitecture] used by the microprocessor. Your microprocessor uses the ARM microarchitecture. The number of clock cycles used per ARM microarchitecture instruction is listed in the ARM Developer article [here]. Notice in the article that the [NOP](https://en.wikipedia.org/wiki/NOP_(code)) or Not an Operation instruction takes one clock cycle to complete.
 
-Represent the 0 and 1 bits above in terms of clock cycles.
+Represent the 0 and 1 bits above in terms of clock cycles instead of microseconds (us).
 
 ### Doing Math
 
 Recall your microprocessor's clock signal has a frequency of 48 MHz. The period of the signal is ```1/48``` MHz or ```1/(48*10^6)``` Hz.
 
+#### 0 bit
+
+Represent the 0 bit in terms of clock cycles by solving the equations below for HI and LO
+
+```matlab
+0.40*10^-6 = HI * 1/(48*10^6)
+
+0.85*10^-6 = LO * 1/(48*10^6)
 ```
-0 Bit
-solve (0.40*10^-6)=a*(1/(48*10^6)) for a => a = 19.2
-solve (0.85*10^-6)=b*(1/(48*10^6)) for b => b = 40.8
+
+where HI is number of clock cycles needed in order to achieve a period of ```0.40*10^-6``` microseconds and LO is the number of clock cycles needed to achieve a period of ```0.85*10^-6``` microseconds.
+
+You should find:
+
+* HI to be 19.2 clock cycles or just 19 NOPs, and
+* LO to be 40.8 clock cycles or just 40 NOPs.
+
+#### 1 bit
+
+Represent the 0 bit in terms of clock cycles by solving the equations below for HI and LO
+
+```matlab
+0.80*10^-6 = HI * 1/(48*10^6)
+
+0.45*10^-6 = LO * 1/(48*10^6)
 ```
 
-The period of this signal is 1 / 48 MHz or 
+where HI is number of clock cycles needed in order to achieve a period of ```0.80*10^-6``` microseconds and LO is the number of clock cycles needed to achieve a period of ```0.45*10^-6``` microseconds.
 
+You should find:
 
+* HI to be 38.4 clock cycles or just 38 NOPs, and
+* LO to be 21.6 clock cycles or just 21 NOPs.
 
-```c++
+## Providing a function
 
-```
 ## Method 2: FastLED Library
 
 The _FastLED_ library works on many microcontroller boards and brands of RGB LED strips, including the [Adafruit NeoPixels](https://www.adafruit.com/category/168) LED strip.

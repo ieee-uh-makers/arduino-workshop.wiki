@@ -37,13 +37,21 @@ where each bit has +/- 0.15us of error.
 
 Notice the timing of your code requires nanosecond precision in order to accurately produce the 0 and 1 bit signals. The _freertos_ library is [typically](https://freertos.org/FreeRTOS_Support_Forum_Archive/August_2011/freertos_Increase_the_tick_resolution_4672996.html) configured to provide you 1 millisecond precision and changing the configuration to provide higher precision is [not recommended](https://www.freertos.org/FreeRTOS_Support_Forum_Archive/May_2012/freertos_Tick_Rate_vs_Performance_of_RTOS_5283865.html) as _freetos_ will have trouble multitasking.
 
-You can achieve nanosecond resolution by taking advantage that your microprocessor's clock runs at 48 MHz and that [instructions](https://en.wikipedia.org/wiki/Machine_code#Instruction_set) for the processor can take a one or more clock cycles. The number of clock cycles used per instruction varies by [microarchitecture] used by the microprocessor. Your microprocessor uses the ARM microarchitecture. The number of clock cycles used per ARM microarchitecture instruction is listed in the ARM Developer article [here]. Notice in the article that the [[NOP](https://en.wikipedia.org/wiki/NOP_(code)) or Not an Operation instruction takes one clock cycle to complete.
+You can achieve nanosecond resolution by taking advantage that your microprocessor's clock runs at 48 MHz and that [instructions](https://en.wikipedia.org/wiki/Machine_code#Instruction_set) for the processor can take a one or more clock cycles. The number of clock cycles used per instruction varies by [microarchitecture] used by the microprocessor. Your microprocessor uses the ARM microarchitecture. The number of clock cycles used per ARM microarchitecture instruction is listed in the ARM Developer article [here]. Notice in the article that the [NOP](https://en.wikipedia.org/wiki/NOP_(code)) or Not an Operation instruction takes one clock cycle to complete.
 
-Represent the 0 and 1 bits above in terms of clock cycles
+Represent the 0 and 1 bits above in terms of clock cycles.
 
-### Doing math
+### Doing Math
 
+Recall your microprocessor's clock signal has a frequency of 48 MHz. The period of the signal is ```1/48``` MHz or ```1/(48*10^6)``` Hz.
 
+```
+0 Bit
+solve (0.40*10^-6)=a*(1/(48*10^6)) for a => a = 19.2
+solve (0.85*10^-6)=b*(1/(48*10^6)) for b => b = 40.8
+```
+
+The period of this signal is 1 / 48 MHz or 
 
 
 

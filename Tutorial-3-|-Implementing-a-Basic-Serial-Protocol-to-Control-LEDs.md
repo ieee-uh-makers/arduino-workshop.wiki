@@ -37,7 +37,7 @@ where each bit has +/- 0.15us of error.
 
 Notice the timing of your code requires nanosecond precision in order to accurately produce the 0 and 1 bit signals. The _freertos_ library is [typically](https://freertos.org/FreeRTOS_Support_Forum_Archive/August_2011/freertos_Increase_the_tick_resolution_4672996.html) configured to provide you 1 millisecond precision and changing the configuration to provide higher precision is [not recommended](https://www.freertos.org/FreeRTOS_Support_Forum_Archive/May_2012/freertos_Tick_Rate_vs_Performance_of_RTOS_5283865.html) as _freetos_ will have trouble multitasking.
 
-You can achieve nanosecond resolution by taking advantage that your microprocessor's clock runs at 48 MHz and that [instructions](https://en.wikipedia.org/wiki/Machine_code#Instruction_set) for the processor can take a one or more clock cycles. The number of clock cycles used per instruction varies by [microarchitecture] used by the microprocessor. Your microprocessor uses the ARM microarchitecture. The number of clock cycles used per ARM microarchitecture instruction is listed in the ARM Developer article [here]. Notice in the article that the [NOP](https://en.wikipedia.org/wiki/NOP_(code)) or Not an Operation instruction takes one clock cycle to complete.
+You can achieve nanosecond resolution by taking advantage that your microprocessor's clock runs at 48 MHz and that [instructions](https://en.wikipedia.org/wiki/Machine_code#Instruction_set) for your [ARM-based](https://en.wikipedia.org/wiki/ARM_architecture) processor can take a one or more clock cycles. The number of clock cycles used per instruction by your processor is documented in the ARM Developer article [here]. Notice the article lists the [NOP](https://en.wikipedia.org/wiki/NOP_(code)) or Not an Operation instruction as taking one clock cycle to complete.
 
 Represent the 0 and 1 bits above in terms of clock cycles instead of microseconds (us).
 
@@ -79,7 +79,9 @@ You should find:
 * HI to be 38.4 clock cycles or just 38 NOPs, and
 * LO to be 21.6 clock cycles or just 21 NOPs.
 
-## Providing a function
+Your
+
+### Providing a function
 
 ## Method 2: FastLED Library
 

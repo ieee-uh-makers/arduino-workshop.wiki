@@ -165,7 +165,7 @@ void loop() {
 Your code should be comparable to the example below:
 
 <details>
-  <summary>t2-breathing-led.ino using the second implementation of multitasking</summary>
+  <summary>t3-basic-serial-protocol.ino</summary>
   <p>
 
 ```c++

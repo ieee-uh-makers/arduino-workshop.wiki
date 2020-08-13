@@ -79,9 +79,86 @@ You should find:
 * HI to be 38.4 clock cycles or just 38 NOPs, and
 * LO to be 21.6 clock cycles or just 21 NOPs.
 
-Your
+Now you need to find out how to write a NOP instruction in c++.
+
+### Writing a NOP
+
+To write a line that implements a NOP, you must use special c++ keywords and ARM [assembly](https://en.wikipedia.org/wiki/Assembly_language) code like this:
+
+```c++
+__asm__ __volatile__ ("nop\n\t")
+```
+
+An explanation for ```__asm__ __volatile__``` can be found [here](https://stackoverflow.com/questions/26456510/what-does-asm-volatile-do-in-c).
+
+An example of using NOPs to create a delay of 10 cycles is shown below:
+
+```c++
+#define NOP __asm__ __volatile__ ("nop\n\t")
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("program started");
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+
+  Serial.println("program finished"); // it took 20 cpu cycles since the 'program started' to reach this line
+}
+
+void loop() {
+
+}
+```
+
+Notice the example uses the ```#define NOP`` preprocessor directive to write compact code.
 
 ### Providing a function
+
+```c++
+#define LED_PIN 8
+#define NOP __asm__ __volatile__ ("nop\n\t")
+
+inline void sendLedOnBit() {
+  // use your digitalWrite() functions and your NOPs here
+}
+
+inline void sendLedOffBit() {
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
+
+  //;
+  PORT->Group[PORTB].OUTCLR.reg = PORT_PB23; // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+}
+
+inline void writeLedDataChunk(unsigned int chunk) {
+  for (unsigned int i = 0; i < 24; i++) {
+    if (chunk & 0x00000001) {
+      sendLedOnBit();
+    } else {
+      sendLedOffBit();
+    }
+    
+    chunk = chunk >> 1;
+  }
+}
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, 0);
+}
+
+void loop() {
+
+}
+```
 
 ## Method 2: FastLED Library
 

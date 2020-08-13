@@ -115,7 +115,7 @@ Notice the example uses the ```#define NOP``` [preprocessor directive](http://ww
 
 ### Implementing the 1 and 0 bit signals
 
-Make _pixel 0_ light up white by implementing _sendLedOnBit()_ and sendLedOffBit() and writeLedDataChunk(). implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 as the first parameter to _digitalWrite()_.
+Make _pixel 0_ light up white by implementing _sendLedOnBit()_ and sendLedOffBit() and writeLedDataChunk() using the template below. The _sendLedOnBit()_ function corresponds with the 1 bit signal and the _sendLedOffBit()_ function corresponds with the 0 bit signal. Implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Notice the useful definitions for LED_PIN and NOP in the template. Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 or LED_PIN as the first parameter to _digitalWrite()_.
 
 ```c++
 #define LED_PIN 8
@@ -161,6 +161,88 @@ void loop() {
   writeLedDataChunk(0); // sends zero brightness
 }
 ```
+
+Your code should be comparable to the example below:
+
+<details>
+  <summary>t2-breathing-led.ino using the second implementation of multitasking</summary>
+  <p>
+
+```c++
+#define LED_PIN 8
+#define NOP __asm__ __volatile__ ("nop\n\t")
+
+inline void sendLedOnBit() {
+  digitalWrite(LED_PIN, 1);
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+
+  digitalWrite(LED_PIN, 0);
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP;
+}
+
+inline void sendLedOffBit() {
+  digitalWrite(LED_PIN, 1);
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
+
+  digitalWrite(LED_PIN, 0);
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+}
+
+inline void writeLedDataChunk(unsigned int chunk) {
+  // chunk is the 24-bit RGB brightness level data to be sent to the LED strip.
+  // the data is encoded in the chunk as 0x00BBRRGG where:
+  // - BB is an 8 bit brightness level for blue
+  // - RR is an 8 bit brightness level for red
+  // - GG is an 8 bit brightness level for green
+  //
+  // for each bit in chunk, going from right-to-left, call the
+  // corresponding sendLedOnBit() and sendLedOffBit() function.
+  // do not transfer the 4 left-most bits
+
+  for (unsigned int i = 0; i < 24; i++) {
+    if (chunk & 0x00000001) {
+      sendLedOnBit();
+    } else {
+      sendLedOffBit();
+    }
+    
+    chunk = chunk >> 1;
+  }
+}
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, 0);
+}
+
+const unsigned int data = [
+  0x00FFFFFF, // white
+  0x00FF0000, // blue
+  0x0000FF00, // red
+  0x000000FF  // green
+]
+
+void loop() {
+  writeLedDataChunk(data[0]); // sends the white encoded as 0xFFFFFF
+  delay(1000);
+  writeLedDataChunk(0); // sends zero brightness
+}
+```
+  </p>
+</details>
 
 ## Method 2: FastLED Library
 

@@ -115,30 +115,32 @@ Notice the example uses the ```#define NOP``` [preprocessor directive](http://ww
 
 ### Implementing the 1 and 0 bit signals
 
-Use the template below to implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 as the first parameter to _digitalWrite()_.
+Make _pixel 0_ light up white by implementing _sendLedOnBit()_ and sendLedOffBit() and optionally.implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 as the first parameter to _digitalWrite()_.
 
 ```c++
 #define LED_PIN 8
 #define NOP __asm__ __volatile__ ("nop\n\t")
 
 inline void sendLedOnBit() {
+  // this sends the 1 bit signal.
   // use your digitalWrite() functions and your NOPs here
 }
 
 inline void sendLedOffBit() {
+  // this sends the 0 bit signal.
   // use your digitalWrite() functions and your NOPs here
 }
 
 inline void writeLedDataChunk(unsigned int chunk) {
-  for (unsigned int i = 0; i < 24; i++) {
-    if (chunk & 0x00000001) {
-      sendLedOnBit();
-    } else {
-      sendLedOffBit();
-    }
-    
-    chunk = chunk >> 1;
-  }
+  // chunk is the 24-bit RGB brightness level data to be sent to the LED strip.
+  // the data is encoded in the chunk as 0x00BBRRGG where:
+  // - BB is an 8 bit brightness level for blue
+  // - RR is an 8 bit brightness level for red
+  // - GG is an 8 bit brightness level for green
+  //
+  // for each bit in chunk, going from right-to-left, call the
+  // corresponding sendLedOnBit() and sendLedOffBit() function.
+  // do not transfer the 4 left-most bits
 }
 
 void setup() {
@@ -146,8 +148,18 @@ void setup() {
   digitalWrite(LED_PIN, 0);
 }
 
-void loop() {
+const unsigned int data = [
+  0x00FFFFFF, // white
+  0x00FF0000, // blue
+  0x0000FF00, // red
+  0x000000FF  // green
+  0x00000000  // off
+]
 
+void loop() {
+  writeLedDataChunk(data[0]); // sends the white encoded as 0xFFFFFF
+  delay(1000);
+  writeLedDataChunk(data[4]); // sends zero brightness which is encoded as 0x000000
 }
 ```
 

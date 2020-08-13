@@ -173,6 +173,8 @@ Your code should be comparable to the example below:
 #define NOP __asm__ __volatile__ ("nop\n\t")
 
 inline void sendLedOnBit() {
+  // this sends the 1 bit signal.
+
   digitalWrite(LED_PIN, 1);
 
   NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
@@ -188,6 +190,8 @@ inline void sendLedOnBit() {
 }
 
 inline void sendLedOffBit() {
+  // this sends the 0 bit signal.
+
   digitalWrite(LED_PIN, 1);
 
   NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;

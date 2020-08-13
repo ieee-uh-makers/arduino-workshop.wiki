@@ -1,4 +1,4 @@
-# Implementing a Basic Serial Protocol to Control LEDs
+# Basic Serial Protocol for Controlling LEDs
 
 In a future tutorial, you will develop for a more powerful [ESP32 microcontroller](https://en.wikipedia.org/wiki/ESP32) designed by [EspressIf](https://www.espressif.com/). Many companies sell boards based on this microcontroller. An example of a board on the market is [here](https://www.amazon.com/HiLetgo-ESP-WROOM-32-Development-Microcontroller-Integrated/dp/B0718T232Z/). The ESP32 microcontroller runs at 160 MHz and has 520 KiB of RAM. In comparison, the Circuit Playground Express [microcontroller](https://www.microchip.com/wwwproducts/en/ATsamd21g18) runs at 48 MHz and has 32 KiB of RAM.
 

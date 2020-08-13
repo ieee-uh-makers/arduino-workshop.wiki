@@ -115,7 +115,7 @@ Notice the example uses the ```#define NOP``` [preprocessor directive](http://ww
 
 ### Implementing the 1 and 0 bit signals
 
-Make _pixel 0_ light up white by implementing _sendLedOnBit()_ and sendLedOffBit() and optionally.implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 as the first parameter to _digitalWrite()_.
+Make _pixel 0_ light up white by implementing _sendLedOnBit()_ and sendLedOffBit() and writeLedDataChunk(). implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 as the first parameter to _digitalWrite()_.
 
 ```c++
 #define LED_PIN 8
@@ -153,13 +153,12 @@ const unsigned int data = [
   0x00FF0000, // blue
   0x0000FF00, // red
   0x000000FF  // green
-  0x00000000  // off
 ]
 
 void loop() {
   writeLedDataChunk(data[0]); // sends the white encoded as 0xFFFFFF
   delay(1000);
-  writeLedDataChunk(data[4]); // sends zero brightness which is encoded as 0x000000
+  writeLedDataChunk(0); // sends zero brightness
 }
 ```
 

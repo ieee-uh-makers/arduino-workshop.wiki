@@ -111,9 +111,11 @@ void loop() {
 }
 ```
 
-Notice the example uses the ```#define NOP`` preprocessor directive to write compact code.
+Notice the example uses the ```#define NOP``` [preprocessor directive](http://www.cplusplus.com/doc/tutorial/preprocessor/) to write compact code.
 
-### Providing a function
+### Implementing the 1 and 0 bit signals
+
+Write functions that implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass 8 as the first parameter to _digitalWrite()_.
 
 ```c++
 #define LED_PIN 8

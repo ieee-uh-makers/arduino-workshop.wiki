@@ -39,7 +39,7 @@ Notice the timing of your code requires nanosecond precision in order to accurat
 
 You can achieve nanosecond resolution by taking advantage that your microprocessor's clock runs at 48 MHz and that [instructions](https://en.wikipedia.org/wiki/Machine_code#Instruction_set) for your [ARM-based](https://en.wikipedia.org/wiki/ARM_architecture) processor can take a one or more clock cycles. The number of clock cycles used per instruction by your processor is documented in the ARM Developer article [here]. Notice the article lists the [NOP](https://en.wikipedia.org/wiki/NOP_(code)) or Not an Operation instruction as taking one clock cycle to complete.
 
-Represent the 0 and 1 bits above in terms of clock cycles instead of microseconds (us).
+Improvise a delay on order of nanoseconds by having your program execute one or more NOPs. To do this you need to represent the 0 and 1 bits above in terms of clock cycles instead of time.
 
 ### Doing Math
 
@@ -115,7 +115,7 @@ Notice the example uses the ```#define NOP``` [preprocessor directive](http://ww
 
 ### Implementing the 1 and 0 bit signals
 
-Write functions that implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass 8 as the first parameter to _digitalWrite()_.
+Use the template below to implement the 1 and 0 bit signals using the NOP instruction and [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Recall the LED strip is connected to the microcontroller on _pin 8_ so you pass the number 8 as the first parameter to _digitalWrite()_.
 
 ```c++
 #define LED_PIN 8
@@ -126,18 +126,7 @@ inline void sendLedOnBit() {
 }
 
 inline void sendLedOffBit() {
-  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
-
-  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
-  NOP; NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
-
-  //;
-  PORT->Group[PORTB].OUTCLR.reg = PORT_PB23; // like digitalWrite(LED_PIN, 0) but faster
-
-  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
-  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
-  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
-  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  // use your digitalWrite() functions and your NOPs here
 }
 
 inline void writeLedDataChunk(unsigned int chunk) {

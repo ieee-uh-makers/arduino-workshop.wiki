@@ -22,7 +22,26 @@ You need to find the model number of the LED strip control circuit and use the m
 
 According the Adafruit [product page](https://www.adafruit.com/product/1426) of a comparable LED strip, the LED strip uses the WS2812B control circuit. Documentation on this circuit can be found [here](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf). The documentation is not well written and does not easily explain the operation of the circuit to beginner programmers. You need to check online if this information has been explained by other.
 
-A well written explanation of the circuit's operation can be found in [this article](https://www.embeddedrelated.com/showarticle/528.php). According to the article, the circuit protocol involves [self-clocking](https://en.wikipedia.org/wiki/Self-clocking_signal) serial data.
+A well written explanation of the circuit's operation can be found in [this article](https://www.embeddedrelated.com/showarticle/528.php).
+
+#### Data Signal
+
+```c++
+const unsigned int data = [
+  0x00FFFFFF, // white
+  0x00FF0000, // blue
+  0x0000FF00, // red
+  0x000000FF  // green
+  0x00000000  // off
+  0x00000000  // off
+  0x00000000  // off
+  0x00000000  // off
+]
+```
+
+#### Clock Signal
+
+According to the article, the circuit protocol involves [self-clocking](https://en.wikipedia.org/wiki/Self-clocking_signal) serial data.
 
 The article explains three kinds of clock signals including the self-clocking signal used by the LED strip:
 

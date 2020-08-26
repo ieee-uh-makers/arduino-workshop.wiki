@@ -61,12 +61,12 @@ If you uploaded this program to your Arduino, then _Pixel 0_ would change from w
 
 If you adjusted the program to only put in a 1 second _delay_ after processing the fourth and last element, then:
 
-* Pixel 0 will turn white and blink on and off
-* Pixel 1 will turn blue and blink on and off
-* Pixel 2 will light red and blink on and off, and
-* Pixel 3 will light green and blink on and off
+* _Pixel 0_ will turn white and blink on and off
+* _Pixel 1_ will turn blue and blink on and off
+* _Pixel 2_ will light red and blink on and off, and
+* _Pixel 3_ will light green and blink on and off.
 
-The blinking will happen in unison.
+The _Pixels_ will blink in unison.
 
 You can control as many LEDs as you'd like - tens, hundreds, or thousands - all at the same time by inserting the _delays_ in appropriate parts of the data stream which you control. During a _delay_, the _data line_ should be held at 0 volts or _LO_.
 

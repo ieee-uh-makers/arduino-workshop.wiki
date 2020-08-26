@@ -57,7 +57,7 @@ Imagine you wrote a program to:
 * send each signal to the _data line_ of the WS2812B control circuit, and
 * insert a 1 second _delay_ before processing the next element
 
-If you uploaded this program to your Arduino, then _Pixel 0_ would change from white, blue, red, green, then off - for four seconds - and start over at white again.
+If you uploaded this program to your Arduino, then _Pixel 0_ would change from white, blue, red, green over a period of four seconds. Then _Pixel 0_ would turn off for four seconds before changing to white again.
 
 If you adjusted the program to only put in a 1 second _delay_ after processing the fourth and last element, then:
 

@@ -485,7 +485,7 @@ void loop() {
   writeLedDataChunk(data[2]); // sends pixel 2 the color red encoded as 0x0000FF00
   writeLedDataChunk(data[3]); // sends pixel 3 the color green encoded as 0x000000FF
 
-  delay(1000); // per LED serial protocol, a 50 ms delay or greater 
+  delay(1000); // per LED serial protocol, a delay of 50 ms or greater 
                // is required to reset brightness levels again
 
   writeLedDataChunk(data[4]); // sends pixel 0 zero brightness

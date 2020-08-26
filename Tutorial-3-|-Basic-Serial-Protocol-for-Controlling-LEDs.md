@@ -52,8 +52,8 @@ unsigned int data[] = {
 Imagine you wrote a program to:
 
 * loop through the eight elements in the array
-* identify the 24 right-most bits in the element as a 'chunk'
-* process each bit in the chunk, from right to left, and determine if the bit represents a _0 bit_ signal and a _1 bit_ signal
+* identify the 24 right-most bits in the element as a _chunk_
+* process each bit in the _chunk_, from right to left, and determine if the bit represents a _0 bit_ signal and a _1 bit_ signal
 * send each signal to the _data line_ of the WS2812B control circuit, and
 * insert a 1 second _delay_ before processing the next element
 

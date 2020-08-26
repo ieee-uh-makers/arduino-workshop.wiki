@@ -26,7 +26,7 @@ A well written explanation of the circuit's operation can be found in [this arti
 
 #### Data Signal
 
-The WS2812B control circuit, built into each LED, uses combinations of red (R), and green (G), and blue (B) light to produce almost any color. Data control circuit has a _data_ line which processes data in chunks.
+The WS2812B control circuit, built into each LED, uses combinations of red (R), and green (G), and blue (B) light to produce almost any color. Data control circuit has a _data line_ which processes data in chunks.
 
 A chunk is the 24-bit RGB brightness level sent from your program to the LED strip. The brightness level is encoded in the chunk as 0xBBRRGG where:
 
@@ -49,14 +49,28 @@ unsigned int data[] = {
 };
 ```
 
-If we wrote a program to:
+Imagine you wrote a program to:
 
 * loop through the eight data elements
 * identify the 24 right-most bits in the element as a 'chunk'
-* send the bits in the chunk - from right to left - to the _data line_ of the WS2812B control circuit, and
-* process the next element after a 1 second _delay_
+* process each bit in the chunk, from right to left, and determine if the bit represents a _0 bit_ signal and a _1 bit_ signal
+* send each signal to the _data line_ of the WS2812B control circuit, and
+* insert a 1 second _delay_ before processing the next element
 
-then _Pixel 0_ would change from white, blue, red, green, then off - for four seconds - and start over at white again.
+If you uploaded this program to your Arduino, then _Pixel 0_ would change from white, blue, red, green, then off - for four seconds - and start over at white again.
+
+If you adjusted the program to only put in a 1 second delay after processing the fourth and last element, then:
+
+* Pixel 0 will turn white and blink on and off
+* Pixel 1 will turn blue and blink on and off
+* Pixel 2 will light red and blink on and off
+* Pixel 3 will light green and blink on and off
+
+The blinking will happen in unison.
+
+You can control as many LEDs as you'd like - tens, hundreds, or thousands, all at the same time by inserting the _delays_ in appropriate parts of the data stream which you control. During a _delay_, the _data line_ should be held at 0 volts or _LO_.
+
+The length of the _delay_ is not completely arbitrary and determines whether 1 or more pixels get updated. The _delay_ and how the WS2812B control circuit expects your program to encode the _0 bit_ and _1 bit_ signals are covered in the next _Clock Signal_ section.
 
 #### Clock Signal
 
@@ -72,6 +86,8 @@ According to the article, the WS2812B defines the bits as:
 * 1 bit: 0.80us HI, 0.45us LO
 
 where each bit has +/- 0.15us of error.
+
+If the _data line_ is held _LO_ for greater than 50 ms, the WS2812B control circuit resets. The next time the circuit processes a data chunk, the next pixel to be updated will be _Pixel 0_.
 
 Notice the timing of your code requires nanosecond precision in order to accurately produce the 0 and 1 bit signals. The _freertos_ library is [typically](https://freertos.org/FreeRTOS_Support_Forum_Archive/August_2011/freertos_Increase_the_tick_resolution_4672996.html) configured to provide you 1 millisecond precision and changing the configuration to provide higher precision is [not recommended](https://www.freertos.org/FreeRTOS_Support_Forum_Archive/May_2012/freertos_Tick_Rate_vs_Performance_of_RTOS_5283865.html) as _freetos_ will have trouble multitasking.
 

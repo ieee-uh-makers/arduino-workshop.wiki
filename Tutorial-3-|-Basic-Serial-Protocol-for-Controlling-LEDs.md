@@ -299,7 +299,9 @@ Recall the _0 bit_ and _1 bit_ signals are composed of HI and LO signals. The du
 
 Each machine instruction requires one clock cycle at 64 MHz, which can add up in time-sensitive applications. The calls to _digitalWrite()_ are distorting the HI and LO signals in the example code above.
 
-The solution is to directly write data to special regions in the microcontroller's [RAM](https://en.wikipedia.org/wiki/Random-access_memory). These regions will tell the micrcontroller what HI or LO signal to output for each pin. Due limits in [memory addressing](https://en.wikipedia.org/wiki/Memory_address) imposed by the [processor register](https://en.wikipedia.org/wiki/Processor_register) bit size, pins on microcontrollers are typically organized in groups called _Ports_.
+The solution is to directly write data to special regions in the microcontroller's [RAM](https://en.wikipedia.org/wiki/Random-access_memory). These regions will tell the microcontroller what HI or LO signal to output for each pin. Due limits in [memory addressing](https://en.wikipedia.org/wiki/Memory_address) imposed by the [processor register](https://en.wikipedia.org/wiki/Processor_register) bit size, pins on microcontrollers are typically organized in groups called _Ports_.
+
+Arduino-compliant microcontrollers typically exposes a ```PORT``` [data structure](http://www.cplusplus.com/doc/tutorial/structures/) that's always accessible any part of your sketch. The definition of the structure can be found in ``C:\Users\user\Documents\ArduinoData\packages\arduino\hardware\samd\1.8.3\bootloaders\mzero\Bootloader_D21\src\ASF\sam0\utils\cmsis\samd21\include\component\port.h```. The structure is setup so you don't need to know the memory address to modify the pin. But you do need to find out what _Port_ your pin belongs in. According to this [diagram](https://cdn-learn.adafruit.com/assets/assets/000/047/156/original/circuit_playground_Adafruit_Circuit_Playground_Express_Pinout.png?1507829017), your 
 
 ## Method 2: FastLED Library
 

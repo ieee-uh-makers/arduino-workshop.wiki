@@ -27,7 +27,7 @@ A well written explanation of the circuit's operation can be found in [this arti
 #### Data Signal
 
 ```c++
-const unsigned int data = [
+unsigned int data[] = {
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
@@ -36,7 +36,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000  // off
-]
+};
 ```
 
 #### Clock Signal
@@ -167,7 +167,7 @@ void setup() {
   digitalWrite(LED_PIN, 0);
 }
 
-const unsigned int data = [
+unsigned int data[] = {
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
@@ -176,7 +176,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000  // off
-]
+};
 
 void loop() {
   writeLedDataChunk(data[0]); // sends pixel 0 the color white encoded as 0x00FFFFFF
@@ -255,7 +255,7 @@ void setup() {
   digitalWrite(LED_PIN, 0);
 }
 
-const unsigned int data = [
+unsigned int data[] = {
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
@@ -264,7 +264,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000  // off
-]
+};
 
 void loop() {
   writeLedDataChunk(data[0]); // sends pixel 0 the color white encoded as 0x00FFFFFF
@@ -468,7 +468,7 @@ void setup() {
   digitalWrite(LED_PIN, 0);
 }
 
-const unsigned int data = [
+unsigned int data[] = {
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
@@ -477,7 +477,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000  // off
-]
+};
 
 void loop() {
   writeLedDataChunk(data[0]); // sends pixel 0 the color white encoded as 0x00FFFFFF

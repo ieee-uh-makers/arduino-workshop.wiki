@@ -31,10 +31,10 @@ const unsigned int data = [
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
-  0x000000FF  // green
-  0x00000000  // off
-  0x00000000  // off
-  0x00000000  // off
+  0x000000FF, // green
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000, // off
   0x00000000  // off
 ]
 ```
@@ -175,7 +175,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000, // off
-  0x00000000 // off
+  0x00000000  // off
 ]
 
 void loop() {
@@ -263,7 +263,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000, // off
-  0x00000000 // off
+  0x00000000  // off
 ]
 
 void loop() {
@@ -415,7 +415,7 @@ Notice in the change above we commented out some NOP's in order to create _0 bit
 You probably want to control more than one pixel and set them to a variety of colors. The code example below, which is based on your previous work, shows how you can do this:
 
 <details>
-  <summary>updates to sendLedOnBit() and sendLedOffBit()</summary>
+  <summary>t3-basic-serial-protocol.ino</summary>
   <p>
 
 ```c++
@@ -476,7 +476,7 @@ const unsigned int data = [
   0x00000000, // off
   0x00000000, // off
   0x00000000, // off
-  0x00000000 // off
+  0x00000000  // off
 ]
 
 void loop() {
@@ -485,7 +485,7 @@ void loop() {
   writeLedDataChunk(data[2]); // sends pixel 2 the color red encoded as 0x0000FF00
   writeLedDataChunk(data[3]); // sends pixel 3 the color green encoded as 0x000000FF
 
-  delay(1000);
+  delay(1000); // per LED serial protocol, a 50 ms delay or greater is required to reset brightness levels again
 
   writeLedDataChunk(data[4]); // sends pixel 0 zero brightness
   writeLedDataChunk(data[5]); // sends pixel 1 zero brightness

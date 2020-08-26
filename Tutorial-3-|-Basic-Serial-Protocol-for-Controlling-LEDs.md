@@ -267,6 +267,36 @@ void loop() {
   </p>
 </details>
 
+Upload your code to your Arduino. Do you see the _pixel 0_ blinking the color white?
+
+### Nanosecond Speed Optimization
+
+If your code resembles the example above, your Arduino will have _pixel 0_ stuck on the color white and never blink off.
+
+Locate this snippet of code:
+
+```c++
+inline void sendLedOffBit() {
+  // this sends the 0 bit signal.
+
+  digitalWrite(LED_PIN, 1);
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+
+  digitalWrite(LED_PIN, 0);
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+}
+```
+
+Recall the _0 bit_ and _1 bit_ signals are composed of HI and LO signals. The duration of the HI and LO signals require clock cycle precision. A possible reason why _pixel 0_ is not blinking is because _digitalWrite(LED_PIN, 1)_ is taking several clock cycles to process and is distorting your HI and LO signals.
+
+
+
 ## Method 2: FastLED Library
 
 The _FastLED_ library works on many microcontroller boards and brands of RGB LED strips, including the [Adafruit NeoPixels](https://www.adafruit.com/category/168) LED strip.

@@ -66,7 +66,7 @@ If you adjusted the program to only put in a 1 second _delay_ after processing t
 * _Pixel 2_ will light red and blink on and off, and
 * _Pixel 3_ will light green and blink on and off.
 
-The _Pixels_ will blink in unison.
+The pixels will blink in unison.
 
 You can control as many LEDs as you'd like - tens, hundreds, or thousands - all at the same time by inserting the _delays_ in appropriate parts of the data stream which you control. During a _delay_, the _data line_ should be held at 0 volts or _LO_.
 

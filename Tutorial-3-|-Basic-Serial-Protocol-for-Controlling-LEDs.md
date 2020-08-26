@@ -70,7 +70,7 @@ The pixels will blink in unison.
 
 You can control as many LEDs as you'd like - tens, hundreds, or thousands - all at the same time by inserting the _delays_ in appropriate parts of the data stream which you control. During a _delay_, the _data line_ should be held at 0 volts or _LO_.
 
-The time the _data line_ is held _LO_ is not completely arbitrary and determines whether 1 or more pixels get updated. The limitations on the time the _data line_ is held _LO_ and how the WS2812B control circuit expects your program to encode the _0 bit_ and _1 bit_ signals are covered in the next section about the _Clock Signal_ that is integrated into your data stream.
+The time the _data line_ is held _LO_ is not completely arbitrary and determines whether 1 or more pixels get updated. The limitations on the time the _data line_ is held _LO_ and how the WS2812B control circuit expects your program to encode the _0 bit_ and _1 bit_ signals are covered in the next section about the _Clock Signal_ that is integrated into your data.
 
 #### Clock Signal
 

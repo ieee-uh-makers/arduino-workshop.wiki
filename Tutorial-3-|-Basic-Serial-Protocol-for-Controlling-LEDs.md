@@ -303,13 +303,186 @@ The solution is to directly write data to special regions in the microcontroller
 
 Arduino-compliant microcontrollers typically exposes a ```PORT``` [data structure](http://www.cplusplus.com/doc/tutorial/structures/) that's always accessible any part of your Sketch. The data structure definition for PORT can be found in ```C:\Users\user\Documents\ArduinoData\packages\arduino\hardware\samd\1.8.3\bootloaders\mzero\Bootloader_D21\src\ASF\sam0\utils\cmsis\samd21\include\component\port.h```. The structure is setup so you don't need read the processor's [data sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/SAM_D21_DA1_Family_DataSheet_DS40001882F.pdf) to find memory address of the Port you want to modify. But you do need to find out what _Port_ your pin belongs in. According to this [diagram](https://cdn-learn.adafruit.com/assets/assets/000/047/156/original/circuit_playground_Adafruit_Circuit_Playground_Express_Pinout.png?1507829017), your ```LED_PIN```, or _Pin 8_ in your code, is also known by the port ID _PB23_. The port ID means Port B and Pin 23. Be careful! The port ID redefines the pin number again which can cause confusion whenever you discuss your code with other people.
 
-Using the code example above, make these changes:
+Using the code example above, update _sendLedOnBit()_ and _sendLedOffBit()_ with these changes:
 
 * replace ```digitalWrite(LED_PIN, 1);``` with ```PORT->Group[PORTB].OUTSET.reg = PORT_PB23;``` and
 * replace ```digitalWrite(LED_PIN, 0)``` with ```PORT->Group[PORTB].OUTCLR.reg = PORT_PB23;```.
 
-Port definitions like PORT_PB23 can be found the in ```C:\Users\user\Documents\ArduinoData\packages\arduino\hardware\samd\1.8.3\bootloaders\mzero\Bootloader_D21\src\ASF\sam0\utils\cmsis\samd21\include\pio\samd21g18a.h```
+Your microcontroller has two _Port Group_ definitions, ```PORTA``` and ```PORTB```. _Port Group and Pin Number_ definitions like ```PORT_PB23``` can be found the in ```C:\Users\user\Documents\ArduinoData\packages\arduino\hardware\samd\1.8.3\bootloaders\mzero\Bootloader_D21\src\ASF\sam0\utils\cmsis\samd21\include\pio\samd21g18a.h```
 
+Your changes should look similar to the code example below:
+
+<details>
+  <summary>updates to sendLedOnBit() and sendLedOffBit()</summary>
+  <p>
+
+```c++
+inline void sendLedOnBit() {
+  // this sends the 1 bit signal.
+
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+
+  PORT->Group[PORTB].OUTCLR.reg // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP;
+}
+
+inline void sendLedOffBit() {
+  // this sends the 0 bit signal.
+
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+
+  PORT->Group[PORTB].OUTCLR.reg // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+}
+```
+  </p>
+</details>
+
+Upload your code to your Arduino. Do you see the _pixel 0_ blinking the color white now?
+
+### Fine Tuning Your Signal Timing
+
+If your changes look similar to the code example above, you still see _pixel 0_ stuck on the color white, and never blink on and off.
+
+Update _sendLedOnBit()_ and _sendLedOffBit()_ to look like this:
+
+```c++
+inline void sendLedOnBit() {
+  // this sends the 1 bit signal.
+
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
+
+  PORT->Group[PORTB].OUTCLR.reg // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP;
+}
+
+inline void sendLedOffBit() {
+  // this sends the 0 bit signal.
+
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
+
+  PORT->Group[PORTB].OUTCLR.reg // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+}
+```
+
+Upload the changes to your Arduino. You should see _pixel 0_ lit white and blinking.
+
+Notice in the change above we commented out some NOP's in order to create _0 bit_ and _1 bit_ signals the LED strip can understand. The number of NOPs to comment out was found by trial and error.
+
+### Lighting More Than One Pixel
+
+You probably want to control more than one pixel and set them to a variety of colors. The code example below, which is based on your previous work, shows how you can do this:
+
+<details>
+  <summary>updates to sendLedOnBit() and sendLedOffBit()</summary>
+  <p>
+
+```c++
+#define LED_PIN 8
+#define NOP __asm__ __volatile__ ("nop\n\t")
+
+inline void sendLedOnBit() {
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
+
+  PORT->Group[PORTB].OUTCLR.reg = PORT_PB23; // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP;
+}
+
+inline void sendLedOffBit() {
+  PORT->Group[PORTB].OUTSET.reg = PORT_PB23; // like digitalWrite(LED_PIN, 1) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; //NOP; NOP; NOP;
+
+  PORT->Group[PORTB].OUTCLR.reg = PORT_PB23; // like digitalWrite(LED_PIN, 0) but faster
+
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+  NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+}
+
+inline void writeLedDataChunk(unsigned int chunk) {
+  for (unsigned int i = 0; i < 24; i++) {
+    if (chunk & 0x00000001) {
+      sendLedOnBit();
+    } else {
+      sendLedOffBit();
+    }
+    
+    chunk = chunk >> 1;
+  }
+}
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, 0);
+}
+
+const unsigned int data = [
+  0x00FFFFFF, // white
+  0x00FF0000, // blue
+  0x0000FF00, // red
+  0x000000FF  // green
+]
+
+void loop() {
+  writeLedDataChunk(data[0]); // sends pixel 0 the color white encoded as 0x00FFFFFF
+  writeLedDataChunk(data[1]); // sends pixel 1 the color blue encoded as 0x00FF0000
+  writeLedDataChunk(data[2]); // sends pixel 2 the color red encoded as 0x0000FF00
+  writeLedDataChunk(data[3]); // sends pixel 3 the color green encoded as 0x000000FF
+
+  delay(1000);
+
+  writeLedDataChunk(0); // clears pixel 0
+  writeLedDataChunk(0); // clears pixel 1
+  writeLedDataChunk(0); // clears pixel 2
+  writeLedDataChunk(0); // clears pixel 3
+  
+  delay(1000);
+}
+```
+  </p>
+</details>
 
 ## Method 2: FastLED Library
 

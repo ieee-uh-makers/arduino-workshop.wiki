@@ -171,13 +171,17 @@ const unsigned int data = [
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
-  0x000000FF  // green
+  0x000000FF, // green
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000 // off
 ]
 
 void loop() {
-  writeLedDataChunk(data[0]); // sends the white encoded as 0xFFFFFF
+  writeLedDataChunk(data[0]); // sends pixel 0 the color white encoded as 0x00FFFFFF
   delay(1000);
-  writeLedDataChunk(0); // sends zero brightness
+  writeLedDataChunk(0); // sends pixel 0 zero brightness
 }
 ```
 
@@ -255,13 +259,19 @@ const unsigned int data = [
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
-  0x000000FF  // green
+  0x000000FF, // green
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000 // off
 ]
 
 void loop() {
-  writeLedDataChunk(data[0]); // sends the white encoded as 0xFFFFFF
+  writeLedDataChunk(data[0]); // sends pixel 0 the color white encoded as 0x00FFFFFF
   delay(1000);
-  writeLedDataChunk(0); // sends zero brightness
+  writeLedDataChunk(data[4]); // sends pixel 0 zero brightness
+                              // alternatively, we could have just wrote
+                              // writeLedDataChunk(0)
 }
 ```
   </p>
@@ -462,7 +472,11 @@ const unsigned int data = [
   0x00FFFFFF, // white
   0x00FF0000, // blue
   0x0000FF00, // red
-  0x000000FF  // green
+  0x000000FF, // green
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000, // off
+  0x00000000 // off
 ]
 
 void loop() {
@@ -473,10 +487,10 @@ void loop() {
 
   delay(1000);
 
-  writeLedDataChunk(0); // clears pixel 0
-  writeLedDataChunk(0); // clears pixel 1
-  writeLedDataChunk(0); // clears pixel 2
-  writeLedDataChunk(0); // clears pixel 3
+  writeLedDataChunk(data[4]); // sends pixel 0 zero brightness
+  writeLedDataChunk(data[5]); // sends pixel 1 zero brightness
+  writeLedDataChunk(data[6]); // sends pixel 2 zero brightness
+  writeLedDataChunk(data[7]); // sends pixel 3 zero brightness
   
   delay(1000);
 }

@@ -293,9 +293,13 @@ inline void sendLedOffBit() {
 }
 ```
 
-Recall the _0 bit_ and _1 bit_ signals are composed of HI and LO signals. The duration of the HI and LO signals require clock cycle precision. A possible reason why _pixel 0_ is not blinking is because _digitalWrite(LED_PIN, 1)_ is taking several clock cycles to process and is distorting your HI and LO signals.
+Recall the _0 bit_ and _1 bit_ signals are composed of HI and LO signals. The duration of the HI and LO signals require clock cycle precision. A reason why _pixel 0_ is not blinking is because your calls to _digitalWrite()_ are [too slow](https://forum.arduino.cc/index.php?topic=334073.0). An explanation of the slowness is given by [Arduino](https://www.arduino.cc/en/Reference/PortManipulation):
 
+> You may need to be able to turn pins on and off very quickly, meaning within fractions of a microsecond. If you look at the source code ... you will see that digitalRead() and digitalWrite() are each about a dozen or so lines of code, which get compiled into quite a few machine instructions.
 
+Each machine instruction requires one clock cycle at 64 MHz, which can add up in time-sensitive applications. The calls to _digitalWrite()_ are distorting the HI and LO signals in the example code above.
+
+The solution is to directly write data to special regions in the microcontroller's [RAM](https://en.wikipedia.org/wiki/Random-access_memory). These regions will tell the micrcontroller what HI or LO signal to output for each pin. Due limits in [memory addressing](https://en.wikipedia.org/wiki/Memory_address) imposed by the [processor register](https://en.wikipedia.org/wiki/Processor_register) bit size, pins on microcontrollers are typically organized in groups called _Ports_.
 
 ## Method 2: FastLED Library
 

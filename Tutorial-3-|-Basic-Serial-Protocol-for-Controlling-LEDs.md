@@ -26,6 +26,16 @@ A well written explanation of the circuit's operation can be found in [this arti
 
 #### Data Signal
 
+The WS2812B control circuit, built into each LED, uses combinations of red (R), and green (G), and blue (B) light to produce almost any color. Data control circuit has a _data_ line which processes data in chunks.
+
+A chunk is the 24-bit RGB brightness level sent from your program to the LED strip. The brightness level is encoded in the chunk as 0xBBRRGG where:
+
+* BB is an 8 bit brightness level for blue
+* RR is an 8 bit brightness level for red
+* GG is an 8 bit brightness level for green
+
+Look at the c++ array below:
+
 ```c++
 unsigned int data[] = {
   0x00FFFFFF, // white
@@ -38,6 +48,15 @@ unsigned int data[] = {
   0x00000000  // off
 };
 ```
+
+If we wrote a program to:
+
+* loop through the eight data elements
+* identify the 24 right-most bits in the element as a 'chunk'
+* send the bits in the chunk - from right to left - to the _data line_ of the WS2812B control circuit, and
+* process the next element after a 1 second _delay_
+
+then _Pixel 0_ would change from white, blue, red, green, then off - for four seconds - and start over at white again.
 
 #### Clock Signal
 

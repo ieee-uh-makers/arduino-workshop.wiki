@@ -342,7 +342,7 @@ Recall the _0 bit_ and _1 bit_ signals are composed of HI and LO signals. The du
 
 > You may need to be able to turn pins on and off very quickly, meaning within fractions of a microsecond. If you look at the source code ... you will see that digitalRead() and digitalWrite() are each about a dozen or so lines of code, which get compiled into quite a few machine instructions.
 
-Each machine instruction requires one clock cycle at 64 MHz, which can add up in time-sensitive applications. The calls to _digitalWrite()_ are distorting the HI and LO signals in the example code above.
+Each machine instruction requires one clock cycle at 48 MHz, which can add up in time-sensitive applications. The calls to _digitalWrite()_ are distorting the HI and LO signals in the example code above.
 
 The solution is to directly write data to special regions in the microcontroller's [RAM](https://en.wikipedia.org/wiki/Random-access_memory). These regions will tell the microcontroller what HI or LO signal to output for each pin. Microcontroller designers typically like to refer to each pin by bit number when designing their [machine code](https://en.wikipedia.org/wiki/Machine_code). Because [processor registers](https://en.wikipedia.org/wiki/Processor_register) have a finite size in bits, pins on microcontrollers are typically organized in groups called _Ports_. Modifying the input/output direction or voltage level for a pin in a Port group involves identifying the pin, near or at a Port [memory address](https://en.wikipedia.org/wiki/Memory_address), by bit number. The bit you determine is the bit you modify. When you modify a Port this way, this is called Direct Port Manipulation.
 

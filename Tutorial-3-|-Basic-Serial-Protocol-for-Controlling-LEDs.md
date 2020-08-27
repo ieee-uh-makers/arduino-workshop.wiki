@@ -542,7 +542,7 @@ Install the _FastLED_ library. To do this, click _Tools > Manage Libraries ..._ 
 
 An example how to use the library is shown below:
 
-```
+```c++
 #include "FastLED.h"
 #define NUM_LEDS 10
 

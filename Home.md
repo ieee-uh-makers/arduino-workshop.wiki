@@ -80,21 +80,27 @@ You should see the Arduino IDE below:
 
 In this workshop, you'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a [SAMD](https://en.wikipedia.org/wiki/Atmel_ARM-based_processors#SAMD) based microprocessor, and built-in hardware such as sensors and touch inputs. An overview of the board is given [here](https://learn.adafruit.com/adafruit-circuit-playground-express?view=all). You'll first use the built-in hardware to complete our lessons and then with discrete hardware components.
 
-Install SAMD Support in the Arduino IDE. To do this, click _Tools > Boards Manager ..._ as shown below:
+Add the URL for the Adafruit Bluefruit nRF52 Board Support Package to the Arduino IDE. To do this, click _File > Preferences_.
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-adafruit-install-samd-support1.png)
+Locate the _Additional Boards Manager URLs_ box and enter ```https://www.adafruit.com/package_adafruit_index.json``` as shown below:
+
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4a.PNG)
+
+Hit _Close_ in Preferences.
+
+Install the Adafruit Bluefruit nRF52 Board Support Package for the Arduino IDE. To do this, click _Tools > Board > Boards Manager ..._ as shown below:
+
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4b.PNG)
 
 Search and install _Arduino SAMD Boards (32-bits ARM Cortex-M0+)_ as shown below:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-adafruit-install-samd-support2.png)
-
-If you get prompted by Windows for permission to "allow this app from an unknown publisher to make changes on your device", specifically _dpinst-amd64.exe_, click _Yes_.
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4c.PNG)
 
 Hit _Close_ in Boards Manager.
 
-Enable the board by clicking _Tools > Board > Arduino SAMD (32-bits ARM Cortex-M0+) Boards > Adafruit Circuit Playground Express_. You should see the Arduino IDE indicate the selected board you selected as shown below:
+Enable the board by clicking _Tools > Board > Adafruit nRF52 Boards > Adafruit Circuit Playground Bluefruit_. You should see the Arduino IDE indicate the selected board you selected as shown below:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-adafruit-install-samd-support3.png)
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4d.PNG)
 
 ### Step 5
 

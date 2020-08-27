@@ -603,3 +603,10 @@ void loop() {
 </details>
 
 Having a library implement a protocol for you makes your project much easier - doesn't it?
+
+## Summary
+
+* You found the pin number of the conductor that connects the microcontroller to the LED strip
+* You learned the LED strip uses the WS2812B control circuit
+* You implemented a basic protocol to communicate with the WS2812B control circuit of each LED
+* You replaced _digitalWrite()_ with _Direct Port Manipulation_ so your protocol signals have nano-second precision

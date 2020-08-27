@@ -601,3 +601,5 @@ void loop() {
 ```
   </p>
 </details>
+
+Having a library implement a protocol for you makes your project much easier - doesn't it?

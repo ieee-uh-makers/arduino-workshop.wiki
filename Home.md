@@ -90,17 +90,17 @@ Hit _Close_ in Preferences.
 
 Install the Adafruit Bluefruit nRF52 Board Support Package for the Arduino IDE. To do this, click _Tools > Board > Boards Manager ..._ as shown below:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4b.PNG)
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4b.png)
 
 Search and install _Arduino SAMD Boards (32-bits ARM Cortex-M0+)_ as shown below:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4c.PNG)
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4c.png)
 
 Hit _Close_ in Boards Manager.
 
 Enable the board by clicking _Tools > Board > Adafruit nRF52 Boards > Adafruit Circuit Playground Bluefruit_. You should see the Arduino IDE indicate the selected board you selected as shown below:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4d.PNG)
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step4d.png)
 
 ### Step 5
 

@@ -545,11 +545,12 @@ An example how to use the library is shown below:
 ```c++
 #include "FastLED.h"
 #define NUM_LEDS 10
+#define LED_PIN 8
 
 CRGB leds[NUM_LEDS];
 
 void setup() {
-  FastLED.addLeds<NEOPIXEL, 6>(leds, NUM_LEDS);
+  FastLED.addLeds<NEOPIXEL, LED_PIN>(leds, NUM_LEDS);
 }
 
 void loop() {

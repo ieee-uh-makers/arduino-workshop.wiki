@@ -104,15 +104,15 @@ Enable the board by clicking _Tools > Board > Adafruit nRF52 Boards > Adafruit C
 
 ### Step 5
 
-Test your Arduino IDE can access Circuit Playground Express board. To do this, connect your computer to the Circuit Playground Express board using a USB cable. Then click _Upload_ as shown below:
+Test your Arduino IDE can access Circuit Playground Bluefruit board. To do this, connect your computer to the Circuit Playground Bluefruit board using a USB cable. Then click _Upload_ as shown below:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test-board.PNG)
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step5a.png)
 
-This should _compile_ and _upload_ the code or _sketch_ to the Circuit Playground Express board.
+This should _compile_ and _upload_ the code or _sketch_ to the Circuit Playground Bluefruit board.
 
 You should see this output:
 
-![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-arduino-test4-board.PNG)
+![Arduino IDE](https://github.com/ieee-uh-makers/arduino-workshop/blob/master/images/home-setupdev-step5b.png)
 
 If you do, you're ready to go to Tutorial 1!
 

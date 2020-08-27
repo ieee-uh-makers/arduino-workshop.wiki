@@ -610,5 +610,5 @@ Having a library implement a protocol for you makes your project much easier - d
 * You learned each LED in the strip uses the WS2812B control circuit
 * You implemented a basic [protocol](https://en.wikipedia.org/wiki/Communication_protocol) to communicate with the WS2812B control circuit of each LED
 * You implemented a [NOP](https://en.wikipedia.org/wiki/NOP_(code)) instruction in order to introduce a delay of 1 clock cycle in your code
-* You replaced _digitalWrite()_ with _Direct Port Manipulation_ so your protocol signals have nano-second precision
+* You replaced [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) with _Direct Port Manipulation_ so your protocol signals have nano-second precision
 * You used the [FastLED](http://fastled.io/) library to control the LEDs which implements the basic protocol for you

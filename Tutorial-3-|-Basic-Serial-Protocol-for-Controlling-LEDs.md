@@ -538,4 +538,27 @@ void loop() {
 
 The _FastLED_ library works on many microcontroller boards and brands of RGB LED strips, including the [Adafruit NeoPixels](https://www.adafruit.com/category/168) LED strip.
 
+Install the _FastLED_ library. To do this, click _Tools > Manage Libraries ..._ and search for _FastLED_. Click _Install_.
+
 An example how to use the library is shown below:
+
+```
+#include "FastLED.h"
+#define NUM_LEDS 10
+
+CRGB leds[NUM_LEDS];
+
+void setup() {
+  FastLED.addLeds<NEOPIXEL, 6>(leds, NUM_LEDS);
+}
+
+void loop() {
+  leds[0] = CRGB::White;
+  FastLED.show();
+  delay(30);
+
+  leds[0] = CRGB::Black;
+  FastLED.show();
+  delay(30);
+}
+```

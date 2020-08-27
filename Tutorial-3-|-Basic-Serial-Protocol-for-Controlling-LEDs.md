@@ -610,3 +610,4 @@ Having a library implement a protocol for you makes your project much easier - d
 * You learned the LED strip uses the WS2812B control circuit
 * You implemented a basic protocol to communicate with the WS2812B control circuit of each LED
 * You replaced _digitalWrite()_ with _Direct Port Manipulation_ so your protocol signals have nano-second precision
+* You used the _FastLED_ library to control the LEDs which implements the basic protocol for you

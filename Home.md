@@ -78,7 +78,7 @@ You should see the Arduino IDE below:
 
 ### Step 4
 
-In this workshop, you'll be using the Adafruit's [Circuit Playground Express](https://www.adafruit.com/product/3333) board which is compatible with our Arduino IDE. The board comes with a [SAMD](https://en.wikipedia.org/wiki/Atmel_ARM-based_processors#SAMD) based microprocessor, and built-in hardware such as sensors and touch inputs. An overview of the board is given [here](https://learn.adafruit.com/adafruit-circuit-playground-express?view=all). You'll first use the built-in hardware to complete our lessons and then with discrete hardware components.
+In this workshop, you'll be using the Adafruit's [Circuit Playground Bluefruit](https://www.adafruit.com/product/4333) board which is compatible with our Arduino IDE. The board comes with a [nRF52](https://en.wikipedia.org/wiki/Nordic_Semiconductor) microcontroller which features an [ARM Cortex-M4](https://en.wikipedia.org/wiki/ARM_Cortex-M#Cortex-M4) microprocessor. The board also comes with built-in hardware such as sensors and touch inputs. An overview of the board is given [here](https://learn.adafruit.com/adafruit-circuit-playground-express?view=all). You'll first use the built-in hardware to complete our lessons and then with discrete hardware components.
 
 Add the URL for the Adafruit Bluefruit nRF52 Board Support Package to the Arduino IDE. To do this, click _File > Preferences_.
 

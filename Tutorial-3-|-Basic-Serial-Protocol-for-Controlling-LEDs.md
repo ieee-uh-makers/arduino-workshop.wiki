@@ -554,12 +554,50 @@ void setup() {
 }
 
 void loop() {
-  leds[0] = CRGB::White;
+  leds[0].setRGB(0xFF, 0xFF, 0xFF); // sends pixel 0 the color white
   FastLED.show();
-  delay(30);
+  delay(1000);
 
-  leds[0] = CRGB::Black;
+  leds[0].setRGB(0, 0, 0); // sends pixel 0 zero brightness
   FastLED.show();
-  delay(30);
+  delay(1000);
 }
 ```
+
+The global ```FastLED``` is accessible in your sketch after including the ```FastLED.h``` library. See the library documentation on [Basic Usage](https://github.com/FastLED/FastLED/wiki/Basic-usage) and [Controlling LEDs](https://github.com/FastLED/FastLED/wiki/Controlling-leds).
+
+Re-implement the last code example in _Method 1_ using the _FastLED_ library. Your code should like the example below:
+
+<details>
+  <summary>t3-basic-serial-protocol.ino</summary>
+  <p>
+
+```c++
+#include "FastLED.h"
+#define NUM_LEDS 10
+#define LED_PIN 8
+
+CRGB leds[NUM_LEDS];
+
+void setup() {
+  FastLED.addLeds<NEOPIXEL, LED_PIN>(leds, NUM_LEDS);
+}
+
+void loop() {
+  leds[0].setRGB(0xFF, 0xFF, 0xFF); // sends pixel 0 the color white
+  leds[1].setRGB(0x00, 0x00, 0xFF); // sends pixel 1 the color blue
+  leds[2].setRGB(0xFF, 0x00, 0x00); // sends pixel 2 the color red
+  leds[3].setRGB(0x00, 0xFF, 0x00); // sends pixel 3 the color green
+  FastLED.show();
+  delay(1000);
+
+  leds[0].setRGB(0, 0, 0); // sends pixel 0 zero brightness
+  leds[1].setRGB(0, 0, 0); // sends pixel 1 zero brightness
+  leds[2].setRGB(0, 0, 0); // sends pixel 2 zero brightness
+  leds[3].setRGB(0, 0, 0); // sends pixel 3 zero brightness
+  FastLED.show();
+  delay(1000);
+}
+```
+  </p>
+</details>

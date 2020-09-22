@@ -7,7 +7,7 @@ A micro controller is chip that contains three things:
 * [random access memory](https://en.wikipedia.org/wiki/Random-access_memory) (RAM), and
 * input and output [pins](https://en.wikipedia.org/wiki/General-purpose_input/output) that are programmable by the user.
 
-The input and output pins are quite packed and are not friendly for beginners to access with their fingers. When the chip is put on a board with features such as [headers](https://en.wikipedia.org/wiki/Pin_header) to make the pins easier to access and [memory](https://en.wikipedia.org/wiki/Non-volatile_random-access_memory) to store your code when power is off, the combination is called a kit. We will be using the kit offered by library for this workshop.
+The input and output pins are quite packed and are not friendly for beginners to access with their fingers. When the chip is put on a board with features such as [headers](https://en.wikipedia.org/wiki/Pin_header) to make the pins easier to access and [memory](https://en.wikipedia.org/wiki/Non-volatile_random-access_memory) to store your code when power is off, the combination is called a kit. We will be using the Adafruit [Circuit Playground Express kit](https://www.adafruit.com/product/3333) for this workshop.
 
 ## Setting Up Your Development Environment
 

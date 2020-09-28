@@ -154,7 +154,7 @@ You move line `Adafruit_CircuitPlayground cp` line into the [global scope](https
 
 You move `cp.begin()` to `setup()` so that way the library is initialized just once.
 
-Some libraries can have an initialization function like `cp.begin()` that is so poorly written it has a [memory leak] each time the function is ran. As a precaution, try to initialize the library just once and reuse the object representing the library as shown in `loop()` above.
+Some libraries can have an initialization function like `cp.begin()` that is so poorly written it has a [memory leak](https://en.wikipedia.org/wiki/Memory_leak) each time the function is ran. As a precaution, try to initialize the library just once and reuse the object representing the library as shown in `loop()` above.
 
 ## Final Code Review
 

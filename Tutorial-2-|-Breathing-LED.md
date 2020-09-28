@@ -55,6 +55,8 @@ void loop() {
   </p>
 </details>
 
+Upload and test your code.
+
 ## Defining and Using: dutyCycleOnPeriod and dutyCycleOffPeriod
 
 Add these lines above `setup()`:
@@ -109,7 +111,7 @@ void loop() {
 Add above `dutyCycleOnPeriod` the lines below:
 
 ```c++
-float dutyCycle = 0.1;
+float dutyCycle = 0.1; // 10% duty cycle by default
 int dutyCyclePeriod = 2000; // milliseconds
 ```
 
@@ -154,6 +156,8 @@ void loop() {
 ```
   </p>
 </details>
+
+Upload and test your code.
 
 ## Implementing Duty Cycle Changing
 
